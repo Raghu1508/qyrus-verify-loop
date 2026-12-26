@@ -1,0 +1,221 @@
+{
+  "scenario": "02-price-sort",
+  "started": "20261226T093431Z",
+  "seeded": true,
+  "rounds": [
+    {
+      "round": 0,
+      "commit": "4902052",
+      "unit_tests": "pass",
+      "checks": 9,
+      "run_id": "6ec65d7015444ef7b120625a46c51be1",
+      "qyrus_status": "waiting_user_input",
+      "qyrus_seconds": 412,
+      "verdict": "fail"
+    },
+    {
+      "round": 1,
+      "commit": "478a9f0",
+      "unit_tests": "pass",
+      "checks": 7,
+      "run_id": "2bf0e15b86cc4f29aa5fced42a99aa99",
+      "qyrus_status": "waiting_user_input",
+      "qyrus_seconds": 317,
+      "verdict": "fail"
+    }
+  ],
+  "agents": [
+    {
+      "agent": "verifier",
+      "seconds": 29,
+      "cost_usd": 0.10644,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 5645,
+        "cache_read_input_tokens": 4620,
+        "output_tokens": 3017,
+        "output_tokens_details": {
+          "thinking_tokens": 924
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5645,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2875,
+            "cache_read_input_tokens": 4620,
+            "cache_creation_input_tokens": 1025,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1025
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      }
+    },
+    {
+      "agent": "verifier",
+      "seconds": 76,
+      "cost_usd": 0.5955074,
+      "usage": {
+        "input_tokens": 16,
+        "cache_creation_input_tokens": 52339,
+        "cache_read_input_tokens": 161057,
+        "output_tokens": 7226,
+        "output_tokens_details": {
+          "thinking_tokens": 1683
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 52339,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2186,
+            "cache_read_input_tokens": 45777,
+            "cache_creation_input_tokens": 8258,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 8258
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      }
+    },
+    {
+      "agent": "builder",
+      "seconds": 24,
+      "cost_usd": 0.0860128,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 7302,
+        "cache_read_input_tokens": 18624,
+        "output_tokens": 1192,
+        "output_tokens_details": {
+          "thinking_tokens": 432
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 7302,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 428,
+            "cache_read_input_tokens": 6614,
+            "cache_creation_input_tokens": 688,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 688
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      }
+    },
+    {
+      "agent": "verifier",
+      "seconds": 37,
+      "cost_usd": 0.13296360000000002,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 6698,
+        "cache_read_input_tokens": 11378,
+        "output_tokens": 3854,
+        "output_tokens_details": {
+          "thinking_tokens": 1929
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 6698,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2773,
+            "cache_read_input_tokens": 5691,
+            "cache_creation_input_tokens": 2703,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 2703
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      }
+    },
+    {
+      "agent": "verifier",
+      "seconds": 68,
+      "cost_usd": 0.4653924,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 40101,
+        "cache_read_input_tokens": 51722,
+        "output_tokens": 6710,
+        "output_tokens_details": {
+          "thinking_tokens": 2527
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 40101,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 3636,
+            "cache_read_input_tokens": 29023,
+            "cache_creation_input_tokens": 11078,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 11078
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      }
+    }
+  ],
+  "outcome": "unverified in round 1: no check failed, but some had no screenshot proof",
+  "finished": "20261226T114813Z"
+}

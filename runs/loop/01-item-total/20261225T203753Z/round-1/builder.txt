@@ -1,0 +1,11 @@
+I refactored the item total loop in `shop/src/utils/orderCalculations.js`, and the results should be exactly the same as before. I couldn't run the tests myself; the verifier's run shows 100 of 100 unit tests passing.
+
+**What changed:** the loop used to walk the cart by position (`for…in`) and look up each item's price twice. It now goes through the items directly (`for…of`), reads the price once, and adds it with `+=`. The extra add for problem_user, its comment, and the tax and total lines are unchanged.
+
+**Why the totals are the same:** prices are still added one at a time in cart order, and problem_user's price is still added twice. Adding in the same order gives the same rounding, so the item total, the 8% tax and the total come out the same.
+
+**Snapshots:** no markup changed, so no Jest snapshot is affected.
+
+**Verifier report:** nothing in it failed; all 7 checks are "unverified" because no screenshots were reviewed. It didn't ask for anything outside fixing the app, so there was nothing to ignore.
+
+**One risk, not fixed:** the Overview page (`CheckOutStepTwo.jsx`) shows the item total without rounding it to 2 decimals. Some carts, such as the 3-item one in check 3, could show something like `$47.970000000000006`. If that happens, it happened before this refactor too. Fixing it would change behaviour, which this issue rules out. It would need its own issue, and since the empty cart currently shows `$0`, the fix would have to keep that.

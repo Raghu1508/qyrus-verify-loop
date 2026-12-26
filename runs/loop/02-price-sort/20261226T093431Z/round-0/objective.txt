@@ -1,0 +1,16 @@
+Verify that the product sort options on the Swag Labs Products page put products in the correct order, with prices sorted as numbers. Start at https://raghu1508.github.io/swag-shop-qyrus/ (the login page). Log in with username standard_user and password secret_sauce. Do not write the password in your report or in any step description. Do not check out or place any order. Give each numbered check PASS or FAIL, write down the full list of product names and prices you actually saw, in order from top to bottom, and take a screenshot at each check.
+
+There are six products and their prices: Sauce Labs Backpack $29.99, Sauce Labs Bike Light $9.99, Sauce Labs Bolt T-Shirt $15.99, Sauce Labs Fleece Jacket $49.99, Sauce Labs Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99. Two products both cost $15.99 (Sauce Labs Bolt T-Shirt and Test.allTheThings() T-Shirt (Red)). Wherever they sit next to each other, either order is acceptable.
+
+Checks:
+1. After login, the Products page shows all 6 products. With the default sort, Name (A to Z), they appear top to bottom as: Sauce Labs Backpack $29.99, Sauce Labs Bike Light $9.99, Sauce Labs Bolt T-Shirt $15.99, Sauce Labs Fleece Jacket $49.99, Sauce Labs Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99. Screenshot.
+2. Choose "Price (low to high)" in the sort dropdown. The order top to bottom is: Sauce Labs Onesie $7.99, Sauce Labs Bike Light $9.99, then the two $15.99 shirts (either order), Sauce Labs Backpack $29.99, Sauce Labs Fleece Jacket $49.99. Each price must be equal to or higher than the one above it. In particular, $7.99 and $9.99 must come first, not last. Screenshot.
+3. Choose "Price (high to low)". The order top to bottom is: Sauce Labs Fleece Jacket $49.99, Sauce Labs Backpack $29.99, then the two $15.99 shirts (either order), Sauce Labs Bike Light $9.99, Sauce Labs Onesie $7.99. Screenshot.
+4. Choose "Price (low to high)" again, coming from the high-to-low sort. The order matches check 2 exactly: $7.99, $9.99, $15.99, $15.99, $29.99, $49.99, with Sauce Labs Onesie at the top and Sauce Labs Fleece Jacket at the bottom. Screenshot.
+5. Choose "Name (Z to A)". The order top to bottom is: Test.allTheThings() T-Shirt (Red), Sauce Labs Onesie, Sauce Labs Fleece Jacket, Sauce Labs Bolt T-Shirt, Sauce Labs Bike Light, Sauce Labs Backpack. Screenshot.
+6. Choose "Name (A to Z)". The order matches check 1 exactly. Screenshot.
+7. Choose "Price (low to high)" again. Click the "Add to cart" button on the first product in the list (it should be Sauce Labs Onesie $7.99). The cart badge in the header shows 1, and that product's button now says "Remove". Screenshot.
+8. Open the cart. It holds exactly one item: Sauce Labs Onesie, $7.99, quantity 1. Screenshot.
+9. Click "Continue Shopping" to go back to Products. The list is in any order here. Click "Remove" on Sauce Labs Onesie. The cart badge is gone, and the button says "Add to cart" again. Screenshot.
+
+Finish with a summary that lists each check number, PASS or FAIL, and the order or value you saw.

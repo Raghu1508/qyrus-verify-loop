@@ -1,0 +1,61 @@
+{
+  "verdict": "fail",
+  "checks": [
+    {
+      "check": "1. At 390x844, logging in as standard_user opens the 'Products' page.",
+      "result": "unverified",
+      "expected": "'Products' page at a 390x844 viewport",
+      "observed": "Login did reach 'Products', but at a desktop-width viewport. The result JSON says the viewport could not be changed from 1919x992 (the 'Phone login and screenshot' milestone failed). The screenshots show the desktop layout: login card centred, product grid in 2 columns. Nothing shows this at 390x844.",
+      "evidence": "step-024-post_action_context-57a6727f.png, step-094-post_action_context-bda4b7d0.png"
+    },
+    {
+      "check": "2. At 390x844, after adding Sauce Labs Backpack ($29.99) and Sauce Labs Bike Light ($9.99), the cart shows badge 2 and lists exactly those 2 items at those prices, each with quantity 1.",
+      "result": "unverified",
+      "expected": "Badge 2; Sauce Labs Backpack $29.99 qty 1; Sauce Labs Bike Light $9.99 qty 1, at 390x844",
+      "observed": "At desktop width the cart shows badge 2 and exactly those 2 items: Sauce Labs Backpack $29.99 qty 1 and Sauce Labs Bike Light $9.99 qty 1. The cart contents are correct, but not at the required 390x844.",
+      "evidence": "step-044-post_action_context-f82ffbca.png"
+    },
+    {
+      "check": "3. At 390x844, the 'Continue Shopping' button in the cart footer is fully visible and not cut off.",
+      "result": "unverified",
+      "expected": "'Continue Shopping' fully visible at 390x844",
+      "observed": "Fully visible, but only at desktop width. The changed CSS (fixed 40px height with overflow hidden on .cart_footer) only applies at 900px wide or less, so this run never tested it.",
+      "evidence": "step-044-post_action_context-f82ffbca.png"
+    },
+    {
+      "check": "4. At 390x844, the 'Checkout' button in the cart footer is fully visible, not cut off or hidden.",
+      "result": "unverified",
+      "expected": "'Checkout' fully visible below 'Continue Shopping' at 390x844",
+      "observed": "At desktop width 'Checkout' sits beside 'Continue Shopping' on the same row and is fully visible. The phone layout, where 'Checkout' wraps below and is at risk of being cut off, was never shown. The main risk is untested.",
+      "evidence": "step-044-post_action_context-f82ffbca.png"
+    },
+    {
+      "check": "5. At 390x844, tapping 'Continue Shopping' opens 'Products' and the cart badge still shows 2.",
+      "result": "unverified",
+      "expected": "'Products' page with badge 2 at 390x844",
+      "observed": "The 'Products' page opened with badge 2 and the Backpack and Bike Light buttons showing 'Remove', but at desktop width (2-column grid), not 390x844.",
+      "evidence": "step-094-post_action_context-bda4b7d0.png"
+    },
+    {
+      "check": "6. At 390x844, tapping the 'Checkout' button in the cart footer opens 'Checkout: Your Information' with First Name, Last Name and Zip/Postal Code fields.",
+      "result": "unverified",
+      "expected": "'Checkout: Your Information' with the 3 fields, reached from the phone-width cart footer",
+      "observed": "'Checkout: Your Information' opened with empty First Name, Last Name and Zip/Postal Code fields, but at desktop width. Whether 'Checkout' can be tapped at phone width was not tested.",
+      "evidence": "step-143-post_action_context-958ce4ee.png"
+    },
+    {
+      "check": "7. At 1280x800, the cart footer shows 'Continue Shopping' at the left and 'Checkout' at the right on one row, both fully visible.",
+      "result": "unverified",
+      "expected": "One row: 'Continue Shopping' left, 'Checkout' right, both fully visible, at 1280x800",
+      "observed": "One row, 'Continue Shopping' left, 'Checkout' right, both fully visible. The result JSON says the viewport stayed at 1919x992, not 1280x800 (the 'Desktop footer layout' milestone failed).",
+      "evidence": "step-044-post_action_context-f82ffbca.png"
+    },
+    {
+      "check": "8. At 1280x800, clicking 'Checkout' opens 'Checkout: Your Information'.",
+      "result": "unverified",
+      "expected": "'Checkout: Your Information' at 1280x800",
+      "observed": "'Checkout: Your Information' opened, at a 1919x992 viewport, not 1280x800. The form was not filled in and no order was placed.",
+      "evidence": "step-143-post_action_context-958ce4ee.png"
+    }
+  ]
+}

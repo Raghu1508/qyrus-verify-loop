@@ -1,0 +1,14 @@
+Open https://raghu1508.github.io/swag-shop-qyrus/ and log in with username standard_user and password secret_sauce. Never write the password in your report. This test checks that removing items from the cart still updates the cart badge right away, without a page reload, on the Products page, a product detail page and the cart page. It also checks that the badge disappears when the cart is empty and that the Add to cart / Remove buttons show the right state. Do not reload the page unless a step tells you to. Do not start checkout or place any order. Do each numbered check in order. For each one, take a screenshot when you check it, then report PASS or FAIL with the exact value you saw (badge number or 'no badge', button labels, item names and prices).
+
+1. After login, the Products page shows 6 products and the cart icon in the top right has no number badge.
+2. Click 'Add to cart' for Sauce Labs Backpack, then for Sauce Labs Bike Light, then for Sauce Labs Bolt T-Shirt. The cart badge shows 3. The buttons for those three products now read 'Remove'. Sauce Labs Onesie, Sauce Labs Fleece Jacket and Test.allTheThings() T-Shirt (Red) still read 'Add to cart'.
+3. On the Products page, click 'Remove' for Sauce Labs Backpack. Without reloading, the cart badge right away shows 2 (not 3), and the Sauce Labs Backpack button reads 'Add to cart'.
+4. Click the product name 'Sauce Labs Bike Light' to open its product page. The page shows Sauce Labs Bike Light at $9.99 with a 'Remove' button, and the cart badge shows 2.
+5. On that product page, click 'Remove'. Without reloading, the cart badge right away shows 1 (not 2), and the button reads 'Add to cart'.
+6. Click 'Back to products'. On the Products page the cart badge shows 1. Sauce Labs Bike Light reads 'Add to cart', Sauce Labs Bolt T-Shirt reads 'Remove', and Sauce Labs Backpack reads 'Add to cart'.
+7. Click 'Add to cart' for Sauce Labs Onesie. The badge shows 2. Click the cart icon. The cart page lists exactly 2 items, Sauce Labs Bolt T-Shirt at $15.99 and Sauce Labs Onesie at $7.99, and the badge shows 2.
+8. On the cart page, click 'Remove' for Sauce Labs Onesie. Without reloading, the Onesie row disappears, only Sauce Labs Bolt T-Shirt ($15.99) is left, and the cart badge right away shows 1 (not 2).
+9. Reload the browser page now. The cart page still lists only Sauce Labs Bolt T-Shirt at $15.99, and the badge shows 1.
+10. On the cart page, click 'Remove' for Sauce Labs Bolt T-Shirt. Without reloading, the cart lists no items, and the cart badge is gone entirely: no number is shown, not 1 and not 0.
+11. Click 'Continue Shopping'. On the Products page there is no cart badge, and all 6 products show 'Add to cart'.
+12. Reload the browser page. There is still no cart badge, and all 6 products still show 'Add to cart'.

@@ -1,0 +1,68 @@
+{
+  "verdict": "fail",
+  "checks": [
+    {
+      "check": "1. After login (and reset if needed), Products shows no cart badge and Backpack, Bike Light and Bolt T-Shirt buttons say 'Add to cart'",
+      "result": "pass",
+      "expected": "No badge; Backpack, Bike Light and Bolt T-Shirt say 'Add to cart'",
+      "observed": "Products page, cart icon has no badge, all six buttons say 'Add to cart'. No reset was needed.",
+      "evidence": "step-044-visual_verify_input-fad9738d.png"
+    },
+    {
+      "check": "2. After adding Backpack, Bike Light and Bolt T-Shirt, the cart badge shows 3 and all three buttons say 'Remove'",
+      "result": "pass",
+      "expected": "Badge 3; all three buttons say 'Remove'",
+      "observed": "The badge went 1, then 2, then 3 as each item was added (step-062, step-073). Backpack, Bike Light and Bolt T-Shirt say 'Remove', and the badge shows 3.",
+      "evidence": "step-084-visual_verify_input-89b5f9f8.png"
+    },
+    {
+      "check": "3. Removing Bike Light on Products: right away, with no reload, its button says 'Add to cart', the badge shows 2, and Backpack and Bolt T-Shirt still say 'Remove'",
+      "result": "fail",
+      "expected": "Bike Light 'Add to cart', badge 2, Backpack and Bolt T-Shirt 'Remove'",
+      "observed": "Before the click: Bike Light 'Remove', badge 3 (step-109 pre). After the click: Bike Light 'Add to cart', Backpack and Bolt T-Shirt 'Remove', but the badge is still 3, also in later screenshots step-114 and step-120. Qyrus refused one click as a repeat and reloaded before retrying it. The reload came before the counted click, so it does not affect this result.",
+      "evidence": "step-109-post_action_context-21d27e79.png"
+    },
+    {
+      "check": "4. Backpack product page shows Sauce Labs Backpack, $29.99, a 'Remove' button and badge 2",
+      "result": "pass",
+      "expected": "Sauce Labs Backpack, $29.99, 'Remove', badge 2",
+      "observed": "Product page shows Sauce Labs Backpack, $29.99, 'Remove' button, badge 2.",
+      "evidence": "step-147-visual_verify_input-0417067a.png"
+    },
+    {
+      "check": "5. Removing on the Backpack product page: right away, with no reload, the button says 'Add to cart' and the badge shows 1",
+      "result": "fail",
+      "expected": "Button 'Add to cart', badge 1",
+      "observed": "Before the click: 'Remove', badge 2 (step-159 pre). After the click: the button says 'Add to cart', but the badge is still 2.",
+      "evidence": "step-165-visual_verify_input-c185cd84.png"
+    },
+    {
+      "check": "6. Cart page lists only Sauce Labs Bolt T-Shirt, qty 1, $15.99, with 'Remove', and badge 1",
+      "result": "pass",
+      "expected": "Only Bolt T-Shirt, qty 1, $15.99, 'Remove', badge 1",
+      "observed": "Your Cart lists one item: Sauce Labs Bolt T-Shirt, QTY 1, $15.99, 'Remove' button, badge 1. The badge corrected itself only after moving to a new page.",
+      "evidence": "step-184-visual_verify_input-3841b5e5.png"
+    },
+    {
+      "check": "7. Removing Bolt T-Shirt on the cart page: right away, with no reload, the item is gone, the cart is empty and no badge is shown",
+      "result": "fail",
+      "expected": "Item gone, cart empty, no badge",
+      "observed": "After the click the item is gone and the cart list is empty, but the badge still shows 1.",
+      "evidence": "step-202-visual_verify_input-1cc4d685.png"
+    },
+    {
+      "check": "8. After reloading the cart page, the cart is still empty and no badge is shown",
+      "result": "pass",
+      "expected": "Cart empty, no badge",
+      "observed": "Before the reload: empty cart, badge 1 (step-215 pre). After the reload: empty cart, no badge (step-215 post, step-221, step-227).",
+      "evidence": "step-227-visual_verify_input-0d993843.png"
+    },
+    {
+      "check": "9. After 'Continue Shopping', Products shows no badge and all six buttons say 'Add to cart'",
+      "result": "pass",
+      "expected": "No badge; all six buttons 'Add to cart'",
+      "observed": "Products page, no badge, all six products (Backpack, Bike Light, Bolt T-Shirt, Fleece Jacket, Onesie, Test.allTheThings() T-Shirt (Red)) say 'Add to cart'.",
+      "evidence": "step-244-visual_verify_input-08a60eca.png"
+    }
+  ]
+}

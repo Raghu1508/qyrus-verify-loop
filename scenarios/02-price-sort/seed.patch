@@ -1,0 +1,13 @@
+diff --git a/src/utils/Sorting.js b/src/utils/Sorting.js
+index 0ad4b1b..1907b62 100644
+--- a/src/utils/Sorting.js
++++ b/src/utils/Sorting.js
+@@ -28,7 +28,7 @@ export function sortDesc(data, property) {
+  * @returns {Array}
+  */
+ export function sortLoHi(data, property) {
+-  return [...data].sort((a, b) => Number(a[property]) - Number(b[property]));
++  return [...data].sort((a, b) => String(a[property]).localeCompare(String(b[property])));
+ }
+ 
+ /**

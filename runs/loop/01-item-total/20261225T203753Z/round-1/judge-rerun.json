@@ -1,0 +1,54 @@
+{
+  "verdict": "fail",
+  "checks": [
+    {
+      "check": "1. After login with standard_user, the Products page shows 6 products and an empty cart badge",
+      "result": "pass",
+      "expected": "Title 'Products', 6 products, no number on the cart badge",
+      "observed": "Title 'Products'. Six products shown: Backpack $29.99, Bike Light $9.99, Bolt T-Shirt $15.99, Fleece Jacket $49.99, Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99. Cart icon has no badge.",
+      "evidence": "step-018-pre_action_raw-69351afe.png"
+    },
+    {
+      "check": "2. Onesie only: Overview lists 1 item; Item total: $7.99, Tax: $0.64, Total: $8.63",
+      "result": "pass",
+      "expected": "1 item (Sauce Labs Onesie $7.99); Item total: $7.99, Tax: $0.64, Total: $8.63",
+      "observed": "Checkout: Overview lists only Sauce Labs Onesie $7.99, badge 1. Labels read 'Item total: $7.99', 'Tax: $0.64', 'Total: $8.63'.",
+      "evidence": "step-069-post_action_context-704f17bb.png"
+    },
+    {
+      "check": "3. Onesie + Backpack + Bike Light: Overview lists 3 items; Item total: $47.97, Tax: $3.84, Total: $51.81",
+      "result": "pass",
+      "expected": "Onesie, Backpack, Bike Light; Item total: $47.97, Tax: $3.84, Total: $51.81",
+      "observed": "Overview lists Onesie $7.99, Backpack $29.99, Bike Light $9.99, badge 3. Labels read 'Item total: $47.97', 'Tax: $3.84', 'Total: $51.81', with no extra decimal digits.",
+      "evidence": "step-123-post_action_context-e01d644e.png"
+    },
+    {
+      "check": "4. All 6 products: Overview lists 6 items; Item total: $129.94, Tax: $10.40, Total: $140.34",
+      "result": "pass",
+      "expected": "All 6 products; Item total: $129.94, Tax: $10.40, Total: $140.34",
+      "observed": "Overview lists Onesie, Backpack, Bike Light, Bolt T-Shirt, Fleece Jacket and Test.allTheThings() T-Shirt (Red), badge 6. Labels read 'Item total: $129.94', 'Tax: $10.40', 'Total: $140.34'.",
+      "evidence": "step-192-pre_action_raw-727474b2.png"
+    },
+    {
+      "check": "5. Fleece Jacket removed: Overview lists 5 items; Item total: $79.95, Tax: $6.40, Total: $86.35",
+      "result": "unverified",
+      "expected": "5 items, no Fleece Jacket; Item total: $79.95, Tax: $6.40, Total: $86.35",
+      "observed": "The Overview screenshot shows badge 5 and lists Onesie, Backpack, Bike Light, Bolt T-Shirt and Test.allTheThings() T-Shirt (Red), with no Fleece Jacket. The page is cut off above the Price Total section, so no screenshot shows the Item total, Tax or Total labels. Qyrus says $79.95 / $6.40 / $86.35, but nothing on screen confirms it. The Fleece Jacket was removed from the Products page (step-252), not from the cart as instructed.",
+      "evidence": "step-309-post_action_context-9e1de56b.png"
+    },
+    {
+      "check": "6. Finish shows Checkout: Complete! with 'Thank you for your order!' and the cart badge is cleared",
+      "result": "unverified",
+      "expected": "'Checkout: Complete!' and 'Thank you for your order!', with no cart badge",
+      "observed": "No screenshot shows the Complete page. The last screenshot (step-309) is the 5-item Overview. Qyrus claims PASS. Its run summary also records a refused Finish click ('ref is stale').",
+      "evidence": "none"
+    },
+    {
+      "check": "7. Empty cart checkout: Overview lists no items; Item total: $0, Tax: $0.00, Total: $0.00",
+      "result": "unverified",
+      "expected": "Empty cart and Overview with no items; Item total: $0, Tax: $0.00, Total: $0.00",
+      "observed": "No screenshot shows the empty cart or the empty Overview. Qyrus says it checked this visually, but no such screenshot was supplied. Its own run summary also lists a failed 'Cart, empty' check with no observed text.",
+      "evidence": "none"
+    }
+  ]
+}

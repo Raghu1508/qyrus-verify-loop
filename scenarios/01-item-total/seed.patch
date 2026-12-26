@@ -1,0 +1,13 @@
+diff --git a/src/utils/orderCalculations.js b/src/utils/orderCalculations.js
+index ab87c4d..308a98b 100644
+--- a/src/utils/orderCalculations.js
++++ b/src/utils/orderCalculations.js
+@@ -4,7 +4,7 @@ export function calculateOrderTotals(itemIds, { doublePrices = false } = {}) {
+   let orderTotal = 0;
+ 
+   for (const curItem in itemIds) {
+-    orderTotal = orderTotal + InventoryData[itemIds[curItem]].price;
++    orderTotal = InventoryData[itemIds[curItem]].price;
+     if (doublePrices) {
+       // double up for the problem user
+       orderTotal = orderTotal + InventoryData[itemIds[curItem]].price;

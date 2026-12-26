@@ -1,0 +1,82 @@
+{
+  "verdict": "pass",
+  "checks": [
+    {
+      "check": "1. After logging in as standard_user, the Products page shows 6 products and no cart badge.",
+      "result": "pass",
+      "expected": "6 products, no badge",
+      "observed": "Products page sorted Name (A to Z) with 6 products: Backpack, Bike Light, Bolt T-Shirt, Fleece Jacket, Onesie, Test.allTheThings() T-Shirt (Red). The cart icon has no badge.",
+      "evidence": "step-023-visual_verify_input-4a6cefe9.png"
+    },
+    {
+      "check": "2. After adding Sauce Labs Backpack, Sauce Labs Bike Light and Sauce Labs Bolt T-Shirt (sort A to Z), the badge shows 3. Those three buttons show 'Remove' and the other three show 'Add to cart'.",
+      "result": "pass",
+      "expected": "Badge 3; Backpack/Bike Light/Bolt T-Shirt 'Remove'; Fleece Jacket/Onesie/Red T-Shirt 'Add to cart'",
+      "observed": "Badge 3. Backpack, Bike Light and Bolt T-Shirt show 'Remove'. Fleece Jacket, Onesie and Red T-Shirt show 'Add to cart'. The badge went 1, then 2, then 3 after each add (steps 037, 041, 043).",
+      "evidence": "step-048-visual_verify_input-d7c42b11.png"
+    },
+    {
+      "check": "3. After sorting 'Name (Z to A)', the order is Test.allTheThings() T-Shirt (Red), Sauce Labs Onesie, Sauce Labs Fleece Jacket, Sauce Labs Bolt T-Shirt, Sauce Labs Bike Light, Sauce Labs Backpack, and the badge still shows 3.",
+      "result": "pass",
+      "expected": "Z-to-A order as listed; badge 3",
+      "observed": "Dropdown shows 'Name (Z to A)'. Order: Red T-Shirt, Onesie, Fleece Jacket, Bolt T-Shirt, Bike Light, Backpack. Badge 3.",
+      "evidence": "step-071-visual_verify_input-12a7ce33.png"
+    },
+    {
+      "check": "4. Right after removing Sauce Labs Bolt T-Shirt on Products, the badge shows 2, Bolt T-Shirt shows 'Add to cart', and Bike Light and Backpack still show 'Remove'.",
+      "result": "pass",
+      "expected": "Badge 2; Bolt T-Shirt 'Add to cart'; Bike Light and Backpack 'Remove'",
+      "observed": "Before the click: badge 3 and Bolt T-Shirt shows 'Remove' (step-083 pre). Right after, with no reload: badge 2, Bolt T-Shirt shows 'Add to cart', Bike Light and Backpack show 'Remove'. Still sorted Z to A.",
+      "evidence": "step-088-visual_verify_input-63ea819d.png"
+    },
+    {
+      "check": "5. After a reload, the badge still shows 2, Bolt T-Shirt shows 'Add to cart', and Bike Light and Backpack show 'Remove'.",
+      "result": "pass",
+      "expected": "Badge 2; Bolt T-Shirt 'Add to cart'; Bike Light and Backpack 'Remove'",
+      "observed": "The log records a reload tool call, and the sort went back to A to Z, which confirms the reload. Badge 2. Backpack and Bike Light show 'Remove'. Bolt T-Shirt shows 'Add to cart'.",
+      "evidence": "step-106-visual_verify_input-32574e06.png"
+    },
+    {
+      "check": "6. The Sauce Labs Bike Light product page shows price $9.99, a 'Remove' button and badge 2.",
+      "result": "pass",
+      "expected": "$9.99, 'Remove', badge 2",
+      "observed": "Product page titled 'Sauce Labs Bike Light' with price $9.99, a 'Remove' button and badge 2.",
+      "evidence": "step-124-visual_verify_input-2a973cf7.png"
+    },
+    {
+      "check": "7. Right after clicking 'Remove' on the Bike Light product page, the badge shows 1 and the button shows 'Add to cart'.",
+      "result": "pass",
+      "expected": "Badge 1; button 'Add to cart'",
+      "observed": "Still on the Bike Light product page with no reload. Badge 1 and the button shows 'Add to cart'.",
+      "evidence": "step-142-visual_verify_input-3c104776.png"
+    },
+    {
+      "check": "8. The cart page lists exactly one item: Sauce Labs Backpack, quantity 1, $29.99, with badge 1.",
+      "result": "pass",
+      "expected": "One item: Sauce Labs Backpack, quantity 1, $29.99; badge 1",
+      "observed": "'Your Cart' lists one item: Sauce Labs Backpack, quantity 1, $29.99, with a 'Remove' button. Badge 1.",
+      "evidence": "step-160-visual_verify_input-76d85b4d.png"
+    },
+    {
+      "check": "9. Right after removing Sauce Labs Backpack on the cart page, the cart is empty and no badge is shown (not '0').",
+      "result": "pass",
+      "expected": "Empty cart; no badge",
+      "observed": "'Your Cart' shows only the QTY/Description headers, 'Continue Shopping' and 'Checkout', with no items. The cart icon has no badge and no '0'. No reload happened.",
+      "evidence": "step-178-visual_verify_input-ef396f84.png"
+    },
+    {
+      "check": "10. After 'Continue Shopping', Products shows no badge and all 6 buttons show 'Add to cart'.",
+      "result": "pass",
+      "expected": "No badge; 6 x 'Add to cart'",
+      "observed": "Products page sorted A to Z. No badge, and all 6 buttons show 'Add to cart'.",
+      "evidence": "step-195-visual_verify_input-57fc9afa.png"
+    },
+    {
+      "check": "11. After a reload, there is still no badge and all 6 buttons show 'Add to cart'.",
+      "result": "pass",
+      "expected": "No badge; 6 x 'Add to cart'",
+      "observed": "The log records a reload tool call before this check. No badge, and all 6 buttons show 'Add to cart'. The page looks the same before and after the reload, so the screenshot alone cannot show the reload happened.",
+      "evidence": "step-213-visual_verify_input-753821fc.png"
+    }
+  ]
+}

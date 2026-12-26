@@ -1,0 +1,89 @@
+{
+  "verdict": "fail",
+  "checks": [
+    {
+      "check": "1. After login, Products shows 6 products and the cart icon has no badge.",
+      "result": "pass",
+      "expected": "6 products, no cart badge",
+      "observed": "Products page lists 6 products (Backpack, Bike Light, Bolt T-Shirt, Fleece Jacket, Onesie, Test.allTheThings() T-Shirt (Red)), all 'Add to cart'. Cart icon has no badge. Product images had not loaded yet.",
+      "evidence": "step-018-post_action_context-202e3962.png"
+    },
+    {
+      "check": "2. After adding Backpack, Bike Light and Bolt T-Shirt, the badge shows 3. Those three read 'Remove' and the other three read 'Add to cart'.",
+      "result": "pass",
+      "expected": "Badge 3. Backpack, Bike Light and Bolt T-Shirt read 'Remove'. Fleece Jacket, Onesie and Red T-Shirt read 'Add to cart'.",
+      "observed": "Badge 3. Backpack, Bike Light and Bolt T-Shirt read 'Remove'. Fleece Jacket, Onesie and Red T-Shirt read 'Add to cart'. Earlier screens show badge 1, then 2, as each item was added.",
+      "evidence": "step-056-post_action_context-9a3e3d6e.png"
+    },
+    {
+      "check": "3. Removing Backpack on Products makes the badge show 2 right away, and the Backpack button reads 'Add to cart'.",
+      "result": "unverified",
+      "expected": "Badge 2, Backpack reads 'Add to cart'",
+      "observed": "No screenshot after the Backpack Remove click. Qyrus wrote that Backpack still read 'Remove' with badge 3, but also that an earlier click hit Bolt T-Shirt's Add to cart button instead. It then stopped to ask for input (run status waiting_user_input). Its note is a claim, not proof.",
+      "evidence": "none"
+    },
+    {
+      "check": "4. The Bike Light product page shows $9.99, a 'Remove' button and badge 2.",
+      "result": "unverified",
+      "expected": "Bike Light $9.99, 'Remove', badge 2",
+      "observed": "Not reached. The run stopped at check 3.",
+      "evidence": "none"
+    },
+    {
+      "check": "5. Removing on the Bike Light product page makes the badge show 1 right away, and the button reads 'Add to cart'.",
+      "result": "unverified",
+      "expected": "Badge 1, 'Add to cart'",
+      "observed": "Not reached. The run stopped at check 3.",
+      "evidence": "none"
+    },
+    {
+      "check": "6. Back on Products the badge shows 1. Bike Light and Backpack read 'Add to cart' and Bolt T-Shirt reads 'Remove'.",
+      "result": "unverified",
+      "expected": "Badge 1. Bike Light and Backpack read 'Add to cart'. Bolt T-Shirt reads 'Remove'.",
+      "observed": "Not reached. The run stopped at check 3.",
+      "evidence": "none"
+    },
+    {
+      "check": "7. After adding Onesie, the badge shows 2, and the cart lists exactly Bolt T-Shirt $15.99 and Onesie $7.99.",
+      "result": "unverified",
+      "expected": "Badge 2. Cart lists Bolt T-Shirt $15.99 and Onesie $7.99.",
+      "observed": "Not reached. The run stopped at check 3.",
+      "evidence": "none"
+    },
+    {
+      "check": "8. Removing Onesie on the cart page removes its row and makes the badge show 1 right away.",
+      "result": "unverified",
+      "expected": "Onesie row gone, badge 1",
+      "observed": "Not reached. The run stopped at check 3.",
+      "evidence": "none"
+    },
+    {
+      "check": "9. After a reload the cart still lists only Bolt T-Shirt $15.99, with badge 1.",
+      "result": "unverified",
+      "expected": "Only Bolt T-Shirt $15.99, badge 1",
+      "observed": "Not reached. The run stopped at check 3.",
+      "evidence": "none"
+    },
+    {
+      "check": "10. Removing Bolt T-Shirt empties the cart, and the badge is gone entirely (no 1 or 0).",
+      "result": "unverified",
+      "expected": "Empty cart, no badge",
+      "observed": "Not reached. The run stopped at check 3.",
+      "evidence": "none"
+    },
+    {
+      "check": "11. After Continue Shopping, Products shows no badge, and all 6 products read 'Add to cart'.",
+      "result": "unverified",
+      "expected": "No badge, all 6 read 'Add to cart'",
+      "observed": "Not reached. The run stopped at check 3.",
+      "evidence": "none"
+    },
+    {
+      "check": "12. After a reload of Products there is still no badge, and all 6 products read 'Add to cart'.",
+      "result": "unverified",
+      "expected": "No badge, all 6 read 'Add to cart'",
+      "observed": "Not reached. The run stopped at check 3.",
+      "evidence": "none"
+    }
+  ]
+}

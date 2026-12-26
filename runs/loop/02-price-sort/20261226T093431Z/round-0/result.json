@@ -1,0 +1,389 @@
+{
+ "_note": "Trimmed copy of the Qyrus result: account identifiers and storage paths left out.",
+ "run": {
+  "run_id": "6ec65d7015444ef7b120625a46c51be1",
+  "run_name": "Swag 02-price-sort round 0",
+  "status": "waiting_user_input",
+  "created_at": "2026-12-26T09:36:43",
+  "started_at": "2026-12-26T09:36:47",
+  "completed_at": null,
+  "objective_text": "Verify that the product sort options on the Swag Labs Products page put products in the correct order, with prices sorted as numbers. Start at https://raghu1508.github.io/swag-shop-qyrus/ (the login page). Log in with username standard_user and password secret_sauce. Do not write the password in your report or in any step description. Do not check out or place any order. Give each numbered check PASS or FAIL, write down the full list of product names and prices you actually saw, in order from top to bottom, and take a screenshot at each check.\n\nThere are six products and their prices: Sauce Labs Backpack $29.99, Sauce Labs Bike Light $9.99, Sauce Labs Bolt T-Shirt $15.99, Sauce Labs Fleece Jacket $49.99, Sauce Labs Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99. Two products both cost $15.99 (Sauce Labs Bolt T-Shirt and Test.allTheThings() T-Shirt (Red)). Wherever they sit next to each other, either order is acceptable.\n\nChecks:\n1. After login, the Products page shows all 6 products. With the default sort, Name (A to Z), they appear top to bottom as: Sauce Labs Backpack $29.99, Sauce Labs Bike Light $9.99, Sauce Labs Bolt T-Shirt $15.99, Sauce Labs Fleece Jacket $49.99, Sauce Labs Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99. Screenshot.\n2. Choose \"Price (low to high)\" in the sort dropdown. The order top to bottom is: Sauce Labs Onesie $7.99, Sauce Labs Bike Light $9.99, then the two $15.99 shirts (either order), Sauce Labs Backpack $29.99, Sauce Labs Fleece Jacket $49.99. Each price must be equal to or higher than the one above it. In particular, $7.99 and $9.99 must come first, not last. Screenshot.\n3. Choose \"Price (high to low)\". The order top to bottom is: Sauce Labs Fleece Jacket $49.99, Sauce Labs Backpack $29.99, then the two $15.99 shirts (either order), Sauce Labs Bike Light $9.99, Sauce Labs Onesie $7.99. Screenshot.\n4. Choose \"Price (low to high)\" again, coming from the high-to-low sort. The order matches check 2 exactly: $7.99, $9.99, $15.99, $15.99, $29.99, $49.99, with Sauce Labs Onesie at the top and Sauce Labs Fleece Jacket at the bottom. Screenshot.\n5. Choose \"Name (Z to A)\". The order top to bottom is: Test.allTheThings() T-Shirt (Red), Sauce Labs Onesie, Sauce Labs Fleece Jacket, Sauce Labs Bolt T-Shirt, Sauce Labs Bike Light, Sauce Labs Backpack. Screenshot.\n6. Choose \"Name (A to Z)\". The order matches check 1 exactly. Screenshot.\n7. Choose \"Price (low to high)\" again. Click the \"Add to cart\" button on the first product in the list (it should be Sauce Labs Onesie $7.99). The cart badge in the header shows 1, and that product's button now says \"Remove\". Screenshot.\n8. Open the cart. It holds exactly one item: Sauce Labs Onesie, $7.99, quantity 1. Screenshot.\n9. Click \"Continue Shopping\" to go back to Products. The list is in any order here. Click \"Remove\" on Sauce Labs Onesie. The cart badge is gone, and the button says \"Add to cart\" again. Screenshot.\n\nFinish with a summary that lists each check number, PASS or FAIL, and the order or value you saw.",
+  "error_text": null,
+  "viewport": {
+   "viewport_width": 1919,
+   "viewport_height": 992
+  },
+  "summary": {
+   "summary": null,
+   "run_summary": {}
+  },
+  "issues": [
+   {
+    "issue_type": "other_ui_defect",
+    "title": "Price low-to-high sort is not numeric ascending",
+    "description": "Reproduction: on the Products page, select \u201cPrice (low to high)\u201d from Sort products. Expected all six products ordered by ascending numeric price: $7.99, $9.99, $15.99, $15.99, $29.99, $49.99. Observed top-to-bottom order is Sauce Labs Bolt T-Shirt $15.99, Test.allTheThings() T-Shirt (Red) $15.99, Sauce Labs Backpack $29.99, Sauce Labs Fleece Jacket $49.99, Sauce Labs Onesie $7.99, Sauce Labs Bike Light $9.99. Thus prices fall from $49.99 to $7.99 and $9.99 at the end. The sort dropdown selection succeeded and visibly shows \u201cPrice (low to high)\u201d; this is sorting behavior, not an input-entry failure, so no text-input recovery was applicable.",
+    "summary": "With \u201cPrice (low to high)\u201d visibly selected, the displayed products are not in ascending numeric price order.",
+    "verdict": "app_issue",
+    "confidence": 0.99
+   }
+  ],
+  "steps": [
+   {
+    "sequence_no": 7,
+    "tool_name": "df_create_milestones",
+    "status": "completed",
+    "step_label": "Inspect (df_create_milestones)"
+   },
+   {
+    "sequence_no": 12,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:Username input val:standard_user"
+   },
+   {
+    "sequence_no": 16,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:Password input val:[hidden]"
+   },
+   {
+    "sequence_no": 18,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Login"
+   },
+   {
+    "sequence_no": 23,
+    "tool_name": "df_verify_visual",
+    "status": "completed",
+    "step_label": "Verify six default products",
+    "claim": "The current Products page shows six products in Name (A to Z) order with these name-price pairs: Sauce Labs Backpack $29.99; Sauce Labs Bike Light $9.99; Sauce Labs Bolt T-Shirt $15.99; Sauce Labs Fleece Jacket $49.99; Sauce Labs Onesie $7.99; Test.allTheThings() T-Shirt (Red) $15.99.",
+    "passed": true,
+    "observed": "The current Products page shows six products, with the sort control set to Name (A to Z). The visible name-price pairs appear in that order: Sauce Labs Backpack \u2014 $29.99; Sauce Labs Bike Light \u2014 $9.99; Sauce Labs Bolt T-Shirt \u2014 $15.99; Sauce Labs Fleece Jacket \u2014 $49.99; Sauce Labs Onesie \u2014 $7.99; Te"
+   },
+   {
+    "sequence_no": 28,
+    "tool_name": "df_complete_milestone",
+    "status": "completed",
+    "step_label": "Complete login requirements"
+   },
+   {
+    "sequence_no": 34,
+    "tool_name": "df_complete_milestone",
+    "status": "completed",
+    "step_label": "Complete default sort check"
+   },
+   {
+    "sequence_no": 41,
+    "tool_name": "find_candidates",
+    "status": "completed",
+    "step_label": "Find price sort options"
+   },
+   {
+    "sequence_no": 45,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:Sort products val:Price (low to high)"
+   },
+   {
+    "sequence_no": 51,
+    "tool_name": "df_verify_visual",
+    "status": "completed",
+    "step_label": "Verify ascending price ordering",
+    "claim": "For check 2, with Price (low to high) selected, the products appear top-to-bottom as Sauce Labs Bolt T-Shirt $15.99, Test.allTheThings() T-Shirt (Red) $15.99, Sauce Labs Backpack $29.99, Sauce Labs Fleece Jacket $49.99, Sauce Labs Onesie $7.99, Sauce Labs Bike Light $9.99; the numeric prices are not in ascending order.",
+    "passed": true,
+    "observed": "The Products screen shows \u201cPrice (low to high)\u201d selected. Top-to-bottom, the products are Sauce Labs Bolt T-Shirt $15.99, Test.allTheThings() T-Shirt (Red) $15.99, Sauce Labs Backpack $29.99, Sauce Labs Fleece Jacket $49.99, Sauce Labs Onesie $7.99, and Sauce Labs Bike Light $9.99; the numeric price"
+   },
+   {
+    "sequence_no": 57,
+    "tool_name": "df_report_app_issue",
+    "status": "completed",
+    "step_label": "Inspect (df_report_app_issue)"
+   },
+   {
+    "sequence_no": 64,
+    "tool_name": "df_fail_milestone",
+    "status": "completed",
+    "step_label": "Inspect (df_fail_milestone)",
+    "reason": "The selected low-to-high sort puts $7.99 and $9.99 after $49.99; the numeric ordering defect has been reported."
+   },
+   {
+    "sequence_no": 71,
+    "tool_name": "find_candidates",
+    "status": "completed",
+    "step_label": "Find descending price option"
+   },
+   {
+    "sequence_no": 75,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:Sort products val:Price (high to low)"
+   },
+   {
+    "sequence_no": 81,
+    "tool_name": "df_verify_visual",
+    "status": "completed",
+    "step_label": "Verify descending price order",
+    "claim": "For check 3, Price (high to low) is selected and all six products appear in descending numeric order: Sauce Labs Fleece Jacket $49.99, Sauce Labs Backpack $29.99, Sauce Labs Bolt T-Shirt $15.99, Test.allTheThings() T-Shirt (Red) $15.99, Sauce Labs Bike Light $9.99, Sauce Labs Onesie $7.99.",
+    "passed": true,
+    "observed": "The Products screen shows \u201cPrice (high to low)\u201d selected. The six products appear top-to-bottom, left-to-right in the stated order, with prices $49.99, $29.99, $15.99, $15.99, $9.99, and $7.99."
+   },
+   {
+    "sequence_no": 86,
+    "tool_name": "df_complete_milestone",
+    "status": "completed",
+    "step_label": "Inspect (df_complete_milestone)"
+   },
+   {
+    "sequence_no": 92,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Sort products"
+   },
+   {
+    "sequence_no": 97,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Price low to high option"
+   },
+   {
+    "sequence_no": 102,
+    "tool_name": "find_candidates",
+    "status": "completed",
+    "step_label": "Locate sort dropdown"
+   },
+   {
+    "sequence_no": 106,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:Sort products val:Price (low to high)"
+   },
+   {
+    "sequence_no": 112,
+    "tool_name": "df_verify_visual",
+    "status": "completed",
+    "step_label": "Verify restored ascending order",
+    "claim": "For check 4, with Price (low to high) selected after high-to-low, the products are Sauce Labs Bolt T-Shirt $15.99, Test.allTheThings() T-Shirt (Red) $15.99, Sauce Labs Backpack $29.99, Sauce Labs Fleece Jacket $49.99, Sauce Labs Onesie $7.99, Sauce Labs Bike Light $9.99; this is not restored ascending order.",
+    "passed": true,
+    "observed": "The Products screen shows \u201cPrice (low to high)\u201d selected. The products appear in this order: Sauce Labs Bolt T-Shirt $15.99; Test.allTheThings() T-Shirt (Red) $15.99; Sauce Labs Backpack $29.99; Sauce Labs Fleece Jacket $49.99; Sauce Labs Onesie $7.99; Sauce Labs Bike Light $9.99. This order is not "
+   },
+   {
+    "sequence_no": 117,
+    "tool_name": "df_fail_milestone",
+    "status": "completed",
+    "step_label": "Inspect (df_fail_milestone)",
+    "reason": "After selecting Price (low to high) from high-to-low, the list still shows $15.99, $15.99, $29.99, $49.99, $7.99, $9.99; numeric ascending order is not restored."
+   },
+   {
+    "sequence_no": 124,
+    "tool_name": "find_candidates",
+    "status": "completed",
+    "step_label": "Find name sort choices"
+   },
+   {
+    "sequence_no": 128,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:Sort products val:Name (Z to A)"
+   },
+   {
+    "sequence_no": 134,
+    "tool_name": "df_verify_visual",
+    "status": "completed",
+    "step_label": "Verify reverse alphabetical order",
+    "claim": "The Products page with Name (Z to A) selected shows, top to bottom: Test.allTheThings() T-Shirt (Red) $15.99, Sauce Labs Onesie $7.99, Sauce Labs Fleece Jacket $49.99, Sauce Labs Bolt T-Shirt $15.99, Sauce Labs Bike Light $9.99, Sauce Labs Backpack $29.99.",
+    "passed": true,
+    "observed": "The Products page is shown with \u201cName (Z to A)\u201d selected. Reading the product cards row by row, the displayed order and prices are: Test.allTheThings() T-Shirt (Red) $15.99, Sauce Labs Onesie $7.99, Sauce Labs Fleece Jacket $49.99, Sauce Labs Bolt T-Shirt $15.99, Sauce Labs Bike Light $9.99, Sauce L"
+   },
+   {
+    "sequence_no": 141,
+    "tool_name": "df_complete_milestone",
+    "status": "completed",
+    "step_label": "Inspect (df_complete_milestone)"
+   },
+   {
+    "sequence_no": 145,
+    "tool_name": "set",
+    "status": "failed",
+    "step_label": "Set ele:element val:Name (A to Z)",
+    "error": "Focused element is not editable. No editable field has focus: click the field first, or give set its x and y."
+   },
+   {
+    "sequence_no": 150,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Name (A to Z) option"
+   },
+   {
+    "sequence_no": 155,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Sort products"
+   },
+   {
+    "sequence_no": 159,
+    "tool_name": "press_key",
+    "status": "completed",
+    "step_label": "press_key"
+   },
+   {
+    "sequence_no": 165,
+    "tool_name": "press_key",
+    "status": "completed",
+    "step_label": "press_key"
+   },
+   {
+    "sequence_no": 170,
+    "tool_name": "find_candidates",
+    "status": "completed",
+    "step_label": "find_candidates"
+   },
+   {
+    "sequence_no": 175,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:Sort products val:Name (A to Z)"
+   },
+   {
+    "sequence_no": 180,
+    "tool_name": "df_verify_visual",
+    "status": "completed",
+    "step_label": "##df_verify_visual",
+    "claim": "The Products page has Name (A to Z) selected and shows Sauce Labs Backpack $29.99, Sauce Labs Bike Light $9.99, Sauce Labs Bolt T-Shirt $15.99, Sauce Labs Fleece Jacket $49.99, Sauce Labs Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99, top to bottom.",
+    "passed": true,
+    "observed": "The Products page is shown with \u201cName (A to Z)\u201d selected. The products appear in the claimed order, with prices: Sauce Labs Backpack $29.99, Sauce Labs Bike Light $9.99, Sauce Labs Bolt T-Shirt $15.99, Sauce Labs Fleece Jacket $49.99, Sauce Labs Onesie $7.99, and Test.allTheThings() T-Shirt (Red) $1"
+   },
+   {
+    "sequence_no": 185,
+    "tool_name": "df_complete_milestone",
+    "status": "completed",
+    "step_label": "Inspect (df_complete_milestone)"
+   },
+   {
+    "sequence_no": 192,
+    "tool_name": "find_candidates",
+    "status": "completed",
+    "step_label": "Find price sort control"
+   },
+   {
+    "sequence_no": 196,
+    "tool_name": "set",
+    "status": "failed",
+    "step_label": "Set ele:candidate 1 val:Price (low to high)",
+    "error": "Candidate index 1 is stale or unknown. Call find_candidates again."
+   },
+   {
+    "sequence_no": 202,
+    "tool_name": "set",
+    "status": "failed",
+    "step_label": "Set ele:Sort products val:Price (low to high)",
+    "error": "Focused element is not editable. No editable field has focus: click the field first, or give set its x and y."
+   },
+   {
+    "sequence_no": 207,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Price (low to high) option"
+   },
+   {
+    "sequence_no": 212,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Sort products"
+   },
+   {
+    "sequence_no": 216,
+    "tool_name": "press_key",
+    "status": "completed",
+    "step_label": "press_key ArrowDown"
+   },
+   {
+    "sequence_no": 222,
+    "tool_name": "find_candidates",
+    "status": "completed",
+    "step_label": "find_candidates"
+   },
+   {
+    "sequence_no": 226,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:Sort products val:Price (low to high)"
+   },
+   {
+    "sequence_no": 232,
+    "tool_name": "df_verify_visual",
+    "status": "completed",
+    "step_label": "df_verify_visual",
+    "claim": "On the Products page, Price (low to high) is selected, but the displayed order is Sauce Labs Bolt T-Shirt $15.99, Test.allTheThings() T-Shirt (Red) $15.99, Sauce Labs Backpack $29.99, Sauce Labs Fleece Jacket $49.99, Sauce Labs Onesie $7.99, Sauce Labs Bike Light $9.99, top to bottom.",
+    "passed": true,
+    "observed": "The Products page is shown. \u201cPrice (low to high)\u201d is selected. Reading the product cards across each row from top to bottom, the order and prices are Sauce Labs Bolt T-Shirt $15.99, Test.allTheThings() T-Shirt (Red) $15.99, Sauce Labs Backpack $29.99, Sauce Labs Fleece Jacket $49.99, Sauce Labs Ones"
+   },
+   {
+    "sequence_no": 237,
+    "tool_name": "df_fail_milestone",
+    "status": "completed",
+    "step_label": "Inspect (df_fail_milestone)",
+    "reason": "Reported sort defect leaves Sauce Labs Onesie ($7.99) fifth rather than first with Price (low to high), so the required add-first state cannot be reached."
+   },
+   {
+    "sequence_no": 244,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Add to cart for Sauce Labs Onesie"
+   },
+   {
+    "sequence_no": 249,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Cart, 1 items"
+   },
+   {
+    "sequence_no": 255,
+    "tool_name": "df_verify_visual",
+    "status": "completed",
+    "step_label": "df_verify_visual",
+    "claim": "The Your Cart page displays exactly one item: Sauce Labs Onesie, price $7.99, quantity 1, and the header badge shows 1.",
+    "passed": true,
+    "observed": "The Your Cart page is shown with one item, Sauce Labs Onesie, priced at $7.99, quantity 1; the header cart badge shows 1."
+   },
+   {
+    "sequence_no": 262,
+    "tool_name": "df_complete_milestone",
+    "status": "completed",
+    "step_label": "Inspect (df_complete_milestone)"
+   },
+   {
+    "sequence_no": 266,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Continue Shopping"
+   },
+   {
+    "sequence_no": 270,
+    "tool_name": "click",
+    "status": "failed",
+    "step_label": "click on ele:Remove for Sauce Labs Onesie",
+    "error": "The same action was already sent and its effect is not confirmed yet, so it was not sent again."
+   },
+   {
+    "sequence_no": 279,
+    "tool_name": "find_candidates",
+    "status": "completed",
+    "step_label": "find_candidates"
+   },
+   {
+    "sequence_no": 285,
+    "tool_name": "reload",
+    "status": "completed",
+    "step_label": "wait for screen:update"
+   },
+   {
+    "sequence_no": 290,
+    "tool_name": "click",
+    "status": "failed",
+    "step_label": "click on ele:Cart, 1 items",
+    "error": "The same action was already sent and its effect is not confirmed yet, so it was not sent again."
+   }
+  ]
+ }
+}

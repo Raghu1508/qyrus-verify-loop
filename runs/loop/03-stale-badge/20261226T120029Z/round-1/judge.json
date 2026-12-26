@@ -1,0 +1,75 @@
+{
+  "verdict": "fail",
+  "checks": [
+    {
+      "check": "1. After login, Products lists 6 products, there is no cart badge, and all 6 buttons read 'Add to cart'.",
+      "result": "pass",
+      "expected": "6 products, no badge, 6 x 'Add to cart'",
+      "observed": "Products shows Backpack $29.99, Bike Light $9.99, Bolt T-Shirt $15.99, Fleece Jacket $49.99, Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99. There is no badge on the cart icon and all 6 buttons read 'Add to cart'.",
+      "evidence": "step-023-visual_verify_input-6787286b.png"
+    },
+    {
+      "check": "2. After adding Sauce Labs Backpack, Sauce Labs Bike Light and Sauce Labs Bolt T-Shirt on Products: the badge shows 3, those three buttons read 'Remove' and the other three read 'Add to cart'.",
+      "result": "pass",
+      "expected": "Badge 3; Backpack, Bike Light and Bolt T-Shirt read 'Remove'; Fleece Jacket, Onesie and Red T-Shirt read 'Add to cart'",
+      "observed": "Badge shows 3. Backpack, Bike Light and Bolt T-Shirt read 'Remove'. Fleece Jacket, Onesie and Red T-Shirt read 'Add to cart'. Badge 1 and badge 2 also showed correctly after the earlier adds (step-040, step-051).",
+      "evidence": "step-062-visual_verify_input-fe406482.png"
+    },
+    {
+      "check": "3. Right after clicking 'Remove' on Sauce Labs Bike Light on Products, with no reload: the badge shows 2, Bike Light reads 'Add to cart', and Backpack and Bolt T-Shirt still read 'Remove'.",
+      "result": "unverified",
+      "expected": "Right after the click: badge 2, Bike Light 'Add to cart', Backpack and Bolt T-Shirt 'Remove'",
+      "observed": "The Remove click was never sent. Qyrus refused it twice (steps 72 and 81, action_executed=false, 'same action was already sent and its effect is not confirmed yet'). The Bike Light 'Add to cart' click from step 46 was at the same screen position and was still unconfirmed. Qyrus then reloaded (step 87) and stopped to ask the user without retrying the click. The post-reload screenshot shows badge 3 and Bike Light still 'Remove', which fits a click that was never sent. It is not evidence of the stale-badge bug.",
+      "evidence": "step-087-post_action_context-40c60ca8.png"
+    },
+    {
+      "check": "4. After reloading Products: the badge still shows 2, Bike Light reads 'Add to cart', and Backpack and Bolt T-Shirt read 'Remove'.",
+      "result": "unverified",
+      "expected": "Badge 2, Bike Light 'Add to cart', Backpack and Bolt T-Shirt 'Remove'",
+      "observed": "Not reached because the step 3 removal never happened. The run stopped in waiting_user_input.",
+      "evidence": ""
+    },
+    {
+      "check": "5. The Sauce Labs Bolt T-Shirt product page shows $15.99 and a 'Remove' button, and the badge shows 2.",
+      "result": "unverified",
+      "expected": "$15.99, 'Remove', badge 2",
+      "observed": "Not reached. The run stopped after check 2.",
+      "evidence": ""
+    },
+    {
+      "check": "6. Right after clicking 'Remove' on the Bolt T-Shirt product page, with no reload: the badge shows 1 and the button reads 'Add to cart'.",
+      "result": "unverified",
+      "expected": "Badge 1, button 'Add to cart'",
+      "observed": "Not reached.",
+      "evidence": ""
+    },
+    {
+      "check": "7. Back on Products: the badge shows 1, only Sauce Labs Backpack reads 'Remove', and the other five read 'Add to cart'.",
+      "result": "unverified",
+      "expected": "Badge 1, only Backpack 'Remove'",
+      "observed": "Not reached.",
+      "evidence": ""
+    },
+    {
+      "check": "8. The cart page lists exactly one item, Sauce Labs Backpack, quantity 1, $29.99, and the badge shows 1.",
+      "result": "unverified",
+      "expected": "1 item: Backpack, qty 1, $29.99, badge 1",
+      "observed": "Not reached.",
+      "evidence": ""
+    },
+    {
+      "check": "9. Right after clicking 'Remove' on Backpack in the cart, with no reload: the cart is empty and the badge is gone completely (no '0').",
+      "result": "unverified",
+      "expected": "Empty cart, no badge",
+      "observed": "Not reached.",
+      "evidence": ""
+    },
+    {
+      "check": "10. After 'Continue Shopping' and again after a reload, Products shows no badge and all 6 buttons read 'Add to cart'.",
+      "result": "unverified",
+      "expected": "No badge, 6 x 'Add to cart', both before and after the reload",
+      "observed": "Not reached.",
+      "evidence": ""
+    }
+  ]
+}

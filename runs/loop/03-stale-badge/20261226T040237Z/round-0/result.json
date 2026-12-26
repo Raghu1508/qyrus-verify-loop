@@ -1,0 +1,116 @@
+{
+ "_note": "Trimmed copy of the Qyrus result: account identifiers and storage paths left out.",
+ "run": {
+  "run_id": "db27fc17b5fa4728902c3cf1fede7c35",
+  "run_name": "Swag 03-stale-badge round 0",
+  "status": "waiting_user_input",
+  "created_at": "2026-12-26T04:07:46",
+  "started_at": "2026-12-26T04:07:50",
+  "completed_at": null,
+  "objective_text": "Open https://raghu1508.github.io/swag-shop-qyrus/ (the login page). Log in with username standard_user and password secret_sauce. Do not write the password in your report. Do not check out or place any order. This test only covers adding and removing cart items. The badge is the number on the cart icon in the top-right header. 'Right away' means you read the badge on the same screen, straight after the click, without reloading or going to another page. Check the badge before any reload or navigation. Do these checks in order. For each one, report PASS or FAIL, the exact value you saw (badge number or 'no badge', button labels, item names and prices), and take a screenshot when you check it.\n\n1. After login you are on the Products page with 6 products. There is no badge on the cart icon.\n2. On Products, click 'Add to cart' on Sauce Labs Backpack, Sauce Labs Bike Light and Sauce Labs Bolt T-Shirt. Expected: badge shows 3. Those three buttons now say 'Remove'. The other three (Sauce Labs Fleece Jacket, Sauce Labs Onesie, Test.allTheThings() T-Shirt (Red)) still say 'Add to cart'.\n3. Still on Products, click 'Remove' on Sauce Labs Bike Light. Read the badge right away, without reloading. Expected: badge shows 2. Bike Light's button says 'Add to cart'. Backpack and Bolt T-Shirt still say 'Remove'. If the badge still shows 3, report FAIL and note whether it changed only after a reload or page change.\n4. Click the name Sauce Labs Backpack to open its product page. Expected: price $29.99, button says 'Remove', badge shows 2. Click 'Remove' and read the badge right away. Expected: badge shows 1 and the button says 'Add to cart'.\n5. Click 'Back to products'. Expected: badge shows 1. Bolt T-Shirt says 'Remove'. Backpack and Bike Light say 'Add to cart'.\n6. Click the cart icon. Expected: the cart lists only Sauce Labs Bolt T-Shirt, quantity 1, price $15.99, and the badge shows 1. Click 'Remove' and read the header right away. Expected: the item is gone from the list, and the badge is fully gone (no number, not '0').\n7. Reload the cart page. Expected: the cart is still empty and there is no badge.\n8. Click 'Continue Shopping'. Expected: all 6 products say 'Add to cart' and there is no badge.\n9. Click 'Add to cart' on Sauce Labs Onesie. Expected: badge shows 1 and the Onesie button says 'Remove'. Then click 'Remove' on the Onesie and read the badge right away. Expected: no badge, and the button says 'Add to cart'.\n\nAt the end, list all 9 checks with PASS/FAIL, the value you saw, and the screenshot for each.",
+  "error_text": null,
+  "viewport": {
+   "viewport_width": 1919,
+   "viewport_height": 992
+  },
+  "summary": {
+   "summary": null,
+   "run_summary": {}
+  },
+  "issues": [],
+  "steps": [
+   {
+    "sequence_no": 5,
+    "tool_name": "df_create_milestones",
+    "status": "completed",
+    "step_label": "Create test milestones and enter login credentials"
+   },
+   {
+    "sequence_no": 12,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:Username input val:standard_user"
+   },
+   {
+    "sequence_no": 16,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:Password input val:[hidden]"
+   },
+   {
+    "sequence_no": 18,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Login"
+   },
+   {
+    "sequence_no": 23,
+    "tool_name": "df_complete_milestone",
+    "status": "completed",
+    "step_label": "Complete login and requirements milestone"
+   },
+   {
+    "sequence_no": 30,
+    "tool_name": "df_verify_visual",
+    "status": "completed",
+    "step_label": "Verify initial Products page check",
+    "claim": "The Products page shows six products, and the top-right cart icon has no badge.",
+    "passed": true,
+    "observed": "The Products page is shown with six product cards. The top-right cart icon has no badge."
+   },
+   {
+    "sequence_no": 38,
+    "tool_name": "df_complete_milestone",
+    "status": "completed",
+    "step_label": "Complete initial Products check"
+   },
+   {
+    "sequence_no": 44,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Add to cart for Sauce Labs Backpack"
+   },
+   {
+    "sequence_no": 48,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Add to cart for Sauce Labs Bike Light"
+   },
+   {
+    "sequence_no": 50,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Add to cart for Sauce Labs Bolt T-Shirt"
+   },
+   {
+    "sequence_no": 55,
+    "tool_name": "df_verify_visual",
+    "status": "completed",
+    "step_label": "Verify three product additions",
+    "claim": "On Products, the cart badge is 3; Sauce Labs Backpack, Sauce Labs Bike Light, and Sauce Labs Bolt T-Shirt buttons say Remove; Sauce Labs Fleece Jacket, Sauce Labs Onesie, and Test.allTheThings() T-Shirt (Red) buttons say Add to cart.",
+    "passed": true,
+    "observed": "The Products page is shown. The cart badge displays 3. Sauce Labs Backpack, Sauce Labs Bike Light, and Sauce Labs Bolt T-Shirt each have a Remove button; Sauce Labs Fleece Jacket, Sauce Labs Onesie, and Test.allTheThings() T-Shirt (Red) each have an Add to cart button."
+   },
+   {
+    "sequence_no": 63,
+    "tool_name": "df_complete_milestone",
+    "status": "completed",
+    "step_label": "Complete three additions check"
+   },
+   {
+    "sequence_no": 67,
+    "tool_name": "click",
+    "status": "failed",
+    "step_label": "click on ele:Remove for Sauce Labs Bike Light",
+    "error": "The same action was already sent and its effect is not confirmed yet, so it was not sent again."
+   },
+   {
+    "sequence_no": 73,
+    "tool_name": "click",
+    "status": "failed",
+    "step_label": "click on ele:Remove for Sauce Labs Bike Light",
+    "error": "The same action was already sent and its effect is not confirmed yet, so it was not sent again."
+   }
+  ]
+ }
+}

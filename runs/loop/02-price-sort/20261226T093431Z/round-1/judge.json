@@ -1,0 +1,54 @@
+{
+  "verdict": "fail",
+  "checks": [
+    {
+      "check": "1. After login, dropdown shows 'Name (A to Z)'; order: Sauce Labs Backpack $29.99, Sauce Labs Bike Light $9.99, Sauce Labs Bolt T-Shirt $15.99, Sauce Labs Fleece Jacket $49.99, Sauce Labs Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99",
+      "result": "pass",
+      "expected": "Dropdown 'Name (A to Z)'; Backpack $29.99, Bike Light $9.99, Bolt T-Shirt $15.99, Fleece Jacket $49.99, Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99",
+      "observed": "Right after login, the dropdown reads 'Name (A to Z)'. Products in reading order: Backpack $29.99, Bike Light $9.99, Bolt T-Shirt $15.99, Fleece Jacket $49.99, Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99. No cart badge.",
+      "evidence": "step-018-post_action_context-336ad210.png"
+    },
+    {
+      "check": "2. 'Price (low to high)': Sauce Labs Onesie $7.99, Sauce Labs Bike Light $9.99, the two $15.99 items (Bolt T-Shirt, Test.allTheThings() T-Shirt (Red)) at positions 3-4, Sauce Labs Backpack $29.99, Sauce Labs Fleece Jacket $49.99",
+      "result": "unverified",
+      "expected": "Onesie $7.99, Bike Light $9.99, the two $15.99 items at 3-4, Backpack $29.99, Fleece Jacket $49.99",
+      "observed": "The run log shows Qyrus set 'Price (low to high)' after the login check. No screenshot was captured for this step. Qyrus claims PASS with Bolt T-Shirt first, but no image shows it. The one low-to-high screenshot without a badge (step 129) was taken after the later Z-to-A step, so it belongs to check 5.",
+      "evidence": ""
+    },
+    {
+      "check": "3. 'Price (high to low)': Sauce Labs Fleece Jacket $49.99, Sauce Labs Backpack $29.99, the two $15.99 items at positions 3-4, Sauce Labs Bike Light $9.99, Sauce Labs Onesie $7.99",
+      "result": "unverified",
+      "expected": "Fleece Jacket $49.99, Backpack $29.99, the two $15.99 items at 3-4, Bike Light $9.99, Onesie $7.99",
+      "observed": "Qyrus set 'Price (high to low)' at 11:42:55, but no screenshot was provided for this step. The high-to-low screenshots supplied (step 166) come from the cart part of the run, after check 5, so they are not evidence for this step. Qyrus's PASS claim has no image behind it.",
+      "evidence": ""
+    },
+    {
+      "check": "4. 'Name (Z to A)': Test.allTheThings() T-Shirt (Red), Sauce Labs Onesie, Sauce Labs Fleece Jacket, Sauce Labs Bolt T-Shirt, Sauce Labs Bike Light, Sauce Labs Backpack",
+      "result": "unverified",
+      "expected": "Test.allTheThings() T-Shirt (Red), Onesie, Fleece Jacket, Bolt T-Shirt, Bike Light, Backpack",
+      "observed": "None of the supplied screenshots shows the dropdown on 'Name (Z to A)' or a Z-to-A product order. Qyrus claims PASS with no image behind it.",
+      "evidence": ""
+    },
+    {
+      "check": "5. Selecting 'Price (low to high)' again after a name sort gives exactly the check 2 order, with the same $15.99 item first",
+      "result": "unverified",
+      "expected": "Same order as check 2, with the same $15.99 item first as in check 2",
+      "observed": "Taken before Onesie was added: the dropdown reads 'Price (low to high)', with Onesie $7.99, Bike Light $9.99, Bolt T-Shirt $15.99, Test.allTheThings() T-Shirt (Red) $15.99, Backpack $29.99, Fleece Jacket $49.99, and no badge. This matches the expected check 2 order with Bolt T-Shirt first. But check 2 has no screenshot, so I can't confirm the $15.99 items came in the same order both times.",
+      "evidence": "step-129-pre_action_raw-f02c9bf3.png"
+    },
+    {
+      "check": "6. After adding Sauce Labs Onesie and selecting 'Price (high to low)': Onesie $7.99 is last, its button reads 'Remove', cart badge shows 1",
+      "result": "pass",
+      "expected": "High-to-low order with Onesie $7.99 last, its button 'Remove', cart badge 1",
+      "observed": "The dropdown reads 'Price (high to low)', with Fleece Jacket $49.99, Backpack $29.99, Bolt T-Shirt $15.99, Test.allTheThings() T-Shirt (Red) $15.99, Bike Light $9.99, Onesie $7.99 last. Onesie's button reads 'Remove' and the cart badge shows 1. Getting here was messy: the run summary logs a failed attempt at step 25 to set the sort, during which the list stayed in low-to-high order (steps 134 and 139 show low-to-high with badge 1). Also, the step-166 'pre' screenshot shows high-to-low with no badge and 'Add to cart', which doesn't fit the logged order of actions (add at step 129, remove after check 6).",
+      "evidence": "step-166-post_action_context-fd92fa99.png"
+    },
+    {
+      "check": "7. After removing Onesie: its button reads 'Add to cart', no cart badge; then 'Name (A to Z)' gives exactly the check 1 order",
+      "result": "unverified",
+      "expected": "Onesie button 'Add to cart', no cart badge; then dropdown 'Name (A to Z)' with exactly the check 1 order",
+      "observed": "No screenshot from after the Remove click or the final 'Name (A to Z)' selection was supplied. step-166-pre shows high-to-low with 'Add to cart' and no badge, but it is labelled as taken before an action, and its place in the sequence is unclear. Nothing shows the A-to-Z order restored after the cart steps. Qyrus claims PASS with no image behind it.",
+      "evidence": ""
+    }
+  ]
+}

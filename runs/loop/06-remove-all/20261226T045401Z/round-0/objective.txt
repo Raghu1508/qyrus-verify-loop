@@ -1,0 +1,22 @@
+Verify the new "Remove all" button on the Swag Labs cart page, and check that the existing cart and checkout flows still work.
+
+Start at https://raghu1508.github.io/swag-shop-qyrus/ (the login page). Log in with username standard_user and password secret_sauce. Do not use any other user. Do not put the password in your report, your step logs or your screenshot captions. Use only the synthetic values given below. The only order you may place is the demo order in check 14.
+
+Run these checks in order. At each check, take a screenshot that shows the thing being checked. Report each check as PASS or FAIL with the exact value or text you saw. Never click the same control twice in a row; the steps below already put a different action between clicks.
+
+1. Log in. Expected: the Products page lists 6 products, each with an "Add to cart" button, and the cart icon at the top right shows no number badge.
+2. Click the cart icon. Expected: the "Your Cart" page has no item rows. There is NO "Remove all" button. The "Continue Shopping" and "Checkout" buttons are visible.
+3. Click "Continue Shopping". Expected: you are back on the Products page.
+4. Click "Add to cart" for "Sauce Labs Backpack", then for "Sauce Labs Bike Light", then for "Sauce Labs Onesie". Expected: the cart badge shows 3. Those three products' buttons now read "Remove". The other three products still read "Add to cart".
+5. Click the cart icon. Expected: exactly 3 item rows: "Sauce Labs Backpack" $29.99, "Sauce Labs Bike Light" $9.99, "Sauce Labs Onesie" $7.99. A "Remove all" button is visible in the footer next to "Continue Shopping", and "Checkout" is also visible.
+6. On the cart page, click "Remove" in the "Sauce Labs Bike Light" row. Expected: exactly 2 rows remain ("Sauce Labs Backpack" and "Sauce Labs Onesie"). The badge shows 2. "Remove all" is still visible.
+7. Resize the browser to phone width (375 x 812) on the cart page. Expected: "Continue Shopping", "Remove all" and "Checkout" are all fully visible, their labels can be read, and none of them overlap each other or the item rows. Report how they are laid out. Then resize back to desktop width (1280 x 800).
+8. Click "Remove all". Expected: no item rows remain. The badge is gone. The "Remove all" button is gone. "Continue Shopping" and "Checkout" are still visible.
+9. Reload the cart page in the browser. Expected: still no item rows, no badge and no "Remove all" button.
+10. Click "Continue Shopping". Expected: on the Products page, all 6 products (Sauce Labs Backpack, Sauce Labs Bike Light, Sauce Labs Bolt T-Shirt, Sauce Labs Fleece Jacket, Sauce Labs Onesie, Test.allTheThings() T-Shirt (Red)) show "Add to cart", and there is no badge.
+11. Click "Add to cart" for "Sauce Labs Fleece Jacket" (badge should show 1), then click the cart icon. Confirm there is 1 row, "Sauce Labs Fleece Jacket" $49.99, and that "Remove all" is visible. Then click "Remove" in that row. Expected, without reloading: no item rows, no badge, and the "Remove all" button is gone.
+12. Click "Continue Shopping". Click "Add to cart" for "Sauce Labs Bolt T-Shirt", then for "Test.allTheThings() T-Shirt (Red)" (badge should show 2). Click the cart icon and confirm the 2 rows. Then click "Checkout". Expected: the "Checkout: Your Information" page appears.
+13. Enter First Name "Test", Last Name "User" and Zip/Postal Code "12345", then click "Continue". Expected: the "Checkout: Overview" page lists "Sauce Labs Bolt T-Shirt" $15.99 and "Test.allTheThings() T-Shirt (Red)" $15.99, and shows exactly "Item total: $31.98", "Tax: $2.56" and "Total: $34.54".
+14. Click "Finish" (this is the demo order). Expected: the order-complete page appears and the cart badge is gone. Report the page's heading text.
+
+At the end, list all 14 checks with PASS or FAIL, the observed value and the screenshot name for each.

@@ -1,0 +1,54 @@
+{
+  "verdict": "pass",
+  "checks": [
+    {
+      "check": "1. After login, dropdown shows 'Name (A to Z)'; order: Sauce Labs Backpack $29.99, Sauce Labs Bike Light $9.99, Sauce Labs Bolt T-Shirt $15.99, Sauce Labs Fleece Jacket $49.99, Sauce Labs Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99",
+      "result": "pass",
+      "expected": "Name (A to Z); Backpack $29.99, Bike Light $9.99, Bolt T-Shirt $15.99, Fleece Jacket $49.99, Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99",
+      "observed": "The dropdown reads 'Name (A to Z)'. The grid has two columns, read row by row: Backpack $29.99, Bike Light $9.99, Bolt T-Shirt $15.99, Fleece Jacket $49.99, Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99. No cart badge.",
+      "evidence": "step-023-visual_verify_input-dd017020.png"
+    },
+    {
+      "check": "2. 'Price (low to high)': Sauce Labs Onesie $7.99, Sauce Labs Bike Light $9.99, the two $15.99 items (Bolt T-Shirt, Test.allTheThings() T-Shirt (Red)) at positions 3-4, Sauce Labs Backpack $29.99, Sauce Labs Fleece Jacket $49.99",
+      "result": "pass",
+      "expected": "Onesie $7.99, Bike Light $9.99, {Bolt T-Shirt, Test.allTheThings() T-Shirt (Red)} $15.99, Backpack $29.99, Fleece Jacket $49.99",
+      "observed": "The dropdown reads 'Price (low to high)'. Order: Onesie $7.99, Bike Light $9.99, Bolt T-Shirt $15.99, Test.allTheThings() T-Shirt (Red) $15.99, Backpack $29.99, Fleece Jacket $49.99. Bolt T-Shirt is the first $15.99 item. The run log has one failed attempt to set the dropdown (step 25, control not editable), but the screenshot shows the right final state.",
+      "evidence": "step-051-visual_verify_input-2e724956.png"
+    },
+    {
+      "check": "3. 'Price (high to low)': Sauce Labs Fleece Jacket $49.99, Sauce Labs Backpack $29.99, the two $15.99 items at positions 3-4, Sauce Labs Bike Light $9.99, Sauce Labs Onesie $7.99",
+      "result": "pass",
+      "expected": "Fleece Jacket $49.99, Backpack $29.99, two $15.99 items, Bike Light $9.99, Onesie $7.99",
+      "observed": "The dropdown reads 'Price (high to low)'. Order: Fleece Jacket $49.99, Backpack $29.99, Bolt T-Shirt $15.99, Test.allTheThings() T-Shirt (Red) $15.99, Bike Light $9.99, Onesie $7.99.",
+      "evidence": "step-073-visual_verify_input-32c3dbc2.png"
+    },
+    {
+      "check": "4. 'Name (Z to A)': Test.allTheThings() T-Shirt (Red), Sauce Labs Onesie, Sauce Labs Fleece Jacket, Sauce Labs Bolt T-Shirt, Sauce Labs Bike Light, Sauce Labs Backpack",
+      "result": "pass",
+      "expected": "Test.allTheThings() T-Shirt (Red), Onesie, Fleece Jacket, Bolt T-Shirt, Bike Light, Backpack",
+      "observed": "The dropdown reads 'Name (Z to A)'. Order: Test.allTheThings() T-Shirt (Red) $15.99, Onesie $7.99, Fleece Jacket $49.99, Bolt T-Shirt $15.99, Bike Light $9.99, Backpack $29.99.",
+      "evidence": "step-095-visual_verify_input-af1a7533.png"
+    },
+    {
+      "check": "5. Selecting 'Price (low to high)' again after a name sort gives exactly the check 2 order, with the same $15.99 item first",
+      "result": "pass",
+      "expected": "Same order as check 2, with Bolt T-Shirt first of the $15.99 items",
+      "observed": "After the Z to A screenshot (step 95), the dropdown reads 'Price (low to high)'. Order: Onesie $7.99, Bike Light $9.99, Bolt T-Shirt $15.99, Test.allTheThings() T-Shirt (Red) $15.99, Backpack $29.99, Fleece Jacket $49.99. This matches check 2 exactly, with Bolt T-Shirt first again.",
+      "evidence": "step-117-visual_verify_input-5d5dbab1.png"
+    },
+    {
+      "check": "6. After adding Sauce Labs Onesie and selecting 'Price (high to low)': Onesie $7.99 is last, its button reads 'Remove', cart badge shows 1",
+      "result": "pass",
+      "expected": "Onesie $7.99 last, its button reads 'Remove', cart badge shows 1",
+      "observed": "Step 129: after the add, Onesie's button reads 'Remove' and the badge shows 1. Step 154: the dropdown reads 'Price (high to low)', the order is Fleece Jacket, Backpack, Bolt T-Shirt, Test.allTheThings() T-Shirt (Red), Bike Light, Onesie $7.99 (last), Onesie's button still reads 'Remove' and the badge shows 1.",
+      "evidence": "step-154-visual_verify_input-a7dd5461.png"
+    },
+    {
+      "check": "7. After removing Onesie: its button reads 'Add to cart', no cart badge; then 'Name (A to Z)' gives exactly the check 1 order",
+      "result": "pass",
+      "expected": "Onesie's button reads 'Add to cart' and there is no badge; then Name (A to Z) gives the check 1 order",
+      "observed": "Step 166, after Remove, still on 'Price (high to low)': Onesie's button reads 'Add to cart' and there is no cart badge. Step 181: the dropdown reads 'Name (A to Z)', the order is Backpack $29.99, Bike Light $9.99, Bolt T-Shirt $15.99, Fleece Jacket $49.99, Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99 (same as check 1), there is no badge, and every button reads 'Add to cart'.",
+      "evidence": "step-166-post_action_context-fd92fa99.png, step-181-visual_verify_input-0adfa364.png"
+    }
+  ]
+}

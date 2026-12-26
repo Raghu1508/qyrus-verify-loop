@@ -1,0 +1,61 @@
+{
+  "verdict": "fail",
+  "checks": [
+    {
+      "check": "1. After adding Sauce Labs Backpack, Sauce Labs Bike Light and Sauce Labs Bolt T-Shirt on Products (A to Z): badge shows 3; those three buttons say 'Remove'; Fleece Jacket, Onesie and Test.allTheThings() T-Shirt (Red) say 'Add to cart'.",
+      "result": "pass",
+      "expected": "Badge 3; Backpack, Bike Light and Bolt T-Shirt say 'Remove'; Fleece Jacket, Onesie and Test.allTheThings() T-Shirt (Red) say 'Add to cart'",
+      "observed": "Sorted 'Name (A to Z)'. Badge 3. Backpack, Bike Light and Bolt T-Shirt say 'Remove'. Fleece Jacket, Onesie and Test.allTheThings() T-Shirt (Red) say 'Add to cart'.",
+      "evidence": "step-065-visual_verify_input-55fa694e.png"
+    },
+    {
+      "check": "2. After sorting 'Name (Z to A)': order is Test.allTheThings() T-Shirt (Red), Sauce Labs Onesie, Sauce Labs Fleece Jacket, Sauce Labs Bolt T-Shirt, Sauce Labs Bike Light, Sauce Labs Backpack; badge still 3.",
+      "result": "pass",
+      "expected": "Z to A order Test.allTheThings() T-Shirt (Red), Onesie, Fleece Jacket, Bolt T-Shirt, Bike Light, Backpack; badge 3",
+      "observed": "Sorted 'Name (Z to A)'. Order matches exactly. Badge 3.",
+      "evidence": "step-088-visual_verify_input-18781dec.png"
+    },
+    {
+      "check": "3. Right after clicking Remove on Sauce Labs Bolt T-Shirt on Products, with no reload or navigation: badge shows 2; Bolt T-Shirt button says 'Add to cart'; Bike Light and Backpack still say 'Remove'.",
+      "result": "fail",
+      "expected": "Badge 2; Bolt T-Shirt says 'Add to cart'; Bike Light and Backpack say 'Remove'",
+      "observed": "Badge still shows 3 (stale). Bolt T-Shirt says 'Add to cart'. Bike Light and Backpack say 'Remove'. Same Products page, still sorted Z to A.",
+      "evidence": "step-105-visual_verify_input-7768a0d8.png"
+    },
+    {
+      "check": "4. Sauce Labs Bike Light product page: shows $9.99, button says 'Remove', badge shows 2.",
+      "result": "pass",
+      "expected": "Sauce Labs Bike Light, $9.99, 'Remove', badge 2",
+      "observed": "Product page shows Sauce Labs Bike Light, $9.99, 'Remove', badge 2. The badge corrected itself only after navigating to this page.",
+      "evidence": "step-131-visual_verify_input-85cd3ad5.png"
+    },
+    {
+      "check": "5. Right after clicking Remove on the Bike Light product page, with no reload or navigation: badge shows 1; button says 'Add to cart'.",
+      "result": "fail",
+      "expected": "Badge 1; button says 'Add to cart'",
+      "observed": "Button says 'Add to cart', but the badge still shows 2 (stale).",
+      "evidence": "step-148-visual_verify_input-2d6eb6fa.png"
+    },
+    {
+      "check": "6. Cart page lists exactly one item, Sauce Labs Backpack at $29.99 with quantity 1; badge shows 1.",
+      "result": "pass",
+      "expected": "One item: Sauce Labs Backpack, $29.99, quantity 1; badge 1",
+      "observed": "Cart lists only Sauce Labs Backpack, quantity 1, $29.99. Badge 1.",
+      "evidence": "step-165-visual_verify_input-bf035032.png"
+    },
+    {
+      "check": "7. Right after clicking Remove on Sauce Labs Backpack in the cart, with no reload or navigation: cart lists no items; cart icon shows no badge (no number, not 0).",
+      "result": "fail",
+      "expected": "No cart items; no badge on the cart icon",
+      "observed": "The cart list is empty, but the cart icon still shows badge 1 (stale).",
+      "evidence": "step-182-visual_verify_input-a280a566.png"
+    },
+    {
+      "check": "8. After 'Continue Shopping': all six products show 'Add to cart'; cart icon shows no badge.",
+      "result": "pass",
+      "expected": "All six show 'Add to cart'; no badge",
+      "observed": "Products page, sorted A to Z. All six products show 'Add to cart'. Cart icon has no badge.",
+      "evidence": "step-199-visual_verify_input-bf596784.png"
+    }
+  ]
+}

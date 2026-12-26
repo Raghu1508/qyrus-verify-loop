@@ -1,0 +1,68 @@
+{
+  "verdict": "fail",
+  "checks": [
+    {
+      "check": "1. After login, Products page shows 6 products and no cart badge",
+      "result": "pass",
+      "expected": "Products page with 6 products, no badge on the cart icon",
+      "observed": "The Products page shows 6 products: Sauce Labs Backpack $29.99, Sauce Labs Bike Light $9.99, Sauce Labs Bolt T-Shirt $15.99, Sauce Labs Fleece Jacket $49.99, Sauce Labs Onesie $7.99 and Test.allTheThings() T-Shirt (Red) $15.99. All say 'Add to cart' and the cart icon has no badge.",
+      "evidence": "step-018-post_action_context-55a3ffde.png, step-044-pre_action_raw-84bdab65.png"
+    },
+    {
+      "check": "2. After adding Backpack, Bike Light and Bolt T-Shirt on Products, badge shows 3; those three buttons say 'Remove'; the other three say 'Add to cart'",
+      "result": "pass",
+      "expected": "Badge 3; Backpack, Bike Light and Bolt T-Shirt say 'Remove'; Fleece Jacket, Onesie and Test.allTheThings() T-Shirt (Red) say 'Add to cart'",
+      "observed": "Badge 3. Backpack, Bike Light and Bolt T-Shirt say 'Remove'. Fleece Jacket, Onesie and Test.allTheThings() T-Shirt (Red) say 'Add to cart'. The steps in between show the badge going up 1, 2, 3 as each item was added.",
+      "evidence": "step-050-post_action_context-2b7f4e2e.png"
+    },
+    {
+      "check": "3. Removing Bike Light on Products changes the badge to 2 right away (no reload); Bike Light says 'Add to cart'; Backpack and Bolt T-Shirt still say 'Remove'",
+      "result": "unverified",
+      "expected": "Badge 2 right away; Bike Light says 'Add to cart'; Backpack and Bolt T-Shirt say 'Remove'",
+      "observed": "The Remove click on Bike Light never happened. Qyrus tried twice and both times its own tool blocked the click ('The same action was already sent and its effect is not confirmed yet', action_executed: false). Its own guard was stuck on the earlier Bike Light add click. No screenshot exists after a Remove click. The run then stopped to ask for user input (status waiting_user_input). This is a test-harness problem, not proof that the app works or fails.",
+      "evidence": "none (last screenshot step-050-post_action_context-2b7f4e2e.png shows the state before the Remove click: badge 3)"
+    },
+    {
+      "check": "4. Backpack product page shows $29.99, 'Remove' and badge 2; after clicking Remove, badge shows 1 right away and the button says 'Add to cart'",
+      "result": "unverified",
+      "expected": "Product page shows $29.99, 'Remove' and badge 2; after Remove, badge 1 and 'Add to cart'",
+      "observed": "Not run. The run stopped at check 3, before opening the Backpack product page.",
+      "evidence": "none"
+    },
+    {
+      "check": "5. Back on Products: badge 1; Bolt T-Shirt says 'Remove'; Backpack and Bike Light say 'Add to cart'",
+      "result": "unverified",
+      "expected": "Badge 1; Bolt T-Shirt says 'Remove'; Backpack and Bike Light say 'Add to cart'",
+      "observed": "Not run. The run stopped at check 3.",
+      "evidence": "none"
+    },
+    {
+      "check": "6. Cart lists only Sauce Labs Bolt T-Shirt, qty 1, $15.99, badge 1; after Remove, the item is gone and the badge is fully gone right away (no number, not '0')",
+      "result": "unverified",
+      "expected": "Cart shows only Sauce Labs Bolt T-Shirt, qty 1, $15.99, badge 1; after Remove, empty cart and no badge",
+      "observed": "Not run. The run stopped at check 3, and the cart page was never opened.",
+      "evidence": "none"
+    },
+    {
+      "check": "7. After reloading the cart page, the cart is still empty and there is no badge",
+      "result": "unverified",
+      "expected": "Empty cart and no badge after reload",
+      "observed": "Not run. The run stopped at check 3.",
+      "evidence": "none"
+    },
+    {
+      "check": "8. After Continue Shopping, all 6 products say 'Add to cart' and there is no badge",
+      "result": "unverified",
+      "expected": "All 6 products say 'Add to cart'; no badge",
+      "observed": "Not run. The run stopped at check 3.",
+      "evidence": "none"
+    },
+    {
+      "check": "9. Adding the Onesie shows badge 1 and 'Remove'; removing it makes the badge disappear right away and the button says 'Add to cart'",
+      "result": "unverified",
+      "expected": "Badge 1 and 'Remove' after adding; no badge and 'Add to cart' after removing",
+      "observed": "Not run. The run stopped at check 3.",
+      "evidence": "none"
+    }
+  ]
+}

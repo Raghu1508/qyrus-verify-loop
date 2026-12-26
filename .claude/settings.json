@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(curl:*)",
+      "Bash(wget:*)"
+    ],
+    "ask": [
+      "mcp__plugin_qyrusai-assure_qyrus__qyrus_tool_call",
+      "Bash(*qyrion run *)",
+      "Bash(*qyrion sessions create*)",
+      "Bash(*qyrion sessions rerun*)",
+      "Bash(*qyrion tests rerun*)"
+    ]
+  },
+  "enabledPlugins": {
+    "qyrusai-assure@qyrusai-assure": true
+  }
+}

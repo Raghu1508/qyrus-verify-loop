@@ -1,0 +1,68 @@
+{
+  "verdict": "fail",
+  "checks": [
+    {
+      "check": "1. Default Name (A to Z) order after login",
+      "result": "pass",
+      "expected": "Backpack $29.99, Bike Light $9.99, Bolt T-Shirt $15.99, Fleece Jacket $49.99, Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99",
+      "observed": "Sort shows Name (A to Z). Reading the 2-column grid row by row: Backpack $29.99, Bike Light $9.99, Bolt T-Shirt $15.99, Fleece Jacket $49.99, Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99. All 6 products shown.",
+      "evidence": "step-018-post_action_context-977e911c.png"
+    },
+    {
+      "check": "2. Price (low to high) chosen first",
+      "result": "unverified",
+      "expected": "Onesie $7.99, Bike Light $9.99, two $15.99 shirts, Backpack $29.99, Fleece Jacket $49.99",
+      "observed": "No screenshot shows Price (low to high) before high to low; the screenshots jump from the default sort (step 018) to Price (high to low) (step 092). The only Price (low to high) screenshot (step 244, taken for check 7) shows a text-sorted order: $15.99, $15.99, $29.99, $49.99, $7.99, $9.99. That points to the same bug here, but this step itself was not captured.",
+      "evidence": "none (related: step-244-pre_action_raw-5d8a9b8a.png)"
+    },
+    {
+      "check": "3. Price (high to low)",
+      "result": "pass",
+      "expected": "Fleece Jacket $49.99, Backpack $29.99, two $15.99 shirts, Bike Light $9.99, Onesie $7.99",
+      "observed": "Fleece Jacket $49.99, Backpack $29.99, Bolt T-Shirt $15.99, Test.allTheThings() T-Shirt (Red) $15.99, Bike Light $9.99, Onesie $7.99",
+      "evidence": "step-092-post_action_context-3a5fb421.png"
+    },
+    {
+      "check": "4. Price (low to high) chosen again after high to low",
+      "result": "unverified",
+      "expected": "$7.99, $9.99, $15.99, $15.99, $29.99, $49.99 (Onesie top, Fleece Jacket bottom)",
+      "observed": "No screenshot shows Price (low to high) after high to low. The next screenshot (step 145) is already Name (Z to A).",
+      "evidence": "none"
+    },
+    {
+      "check": "5. Name (Z to A)",
+      "result": "pass",
+      "expected": "Test.allTheThings() T-Shirt (Red), Onesie, Fleece Jacket, Bolt T-Shirt, Bike Light, Backpack",
+      "observed": "Test.allTheThings() T-Shirt (Red) $15.99, Onesie $7.99, Fleece Jacket $49.99, Bolt T-Shirt $15.99, Bike Light $9.99, Backpack $29.99",
+      "evidence": "step-145-post_action_context-dfcb264c.png"
+    },
+    {
+      "check": "6. Name (A to Z) chosen again",
+      "result": "pass",
+      "expected": "Same order as check 1",
+      "observed": "Name (A to Z): Backpack $29.99, Bike Light $9.99, Bolt T-Shirt $15.99, Fleece Jacket $49.99, Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99",
+      "evidence": "step-202-post_action_context-0007380b.png"
+    },
+    {
+      "check": "7. Under Price (low to high), Add to cart on first product (Onesie $7.99): badge 1, button Remove",
+      "result": "fail",
+      "expected": "First product under Price (low to high) is Sauce Labs Onesie $7.99; after Add, badge 1 and its button says Remove",
+      "observed": "Under Price (low to high) the order is text-sorted, not numeric: Bolt T-Shirt $15.99, Test.allTheThings() T-Shirt (Red) $15.99, Backpack $29.99, Fleece Jacket $49.99, Onesie $7.99, Bike Light $9.99. The first product is Bolt T-Shirt, not Onesie, and $7.99 and $9.99 come last. Qyrus added Onesie, which was 5th in the list. After that the badge shows 1 and Onesie's button says Remove, so add-to-cart itself works.",
+      "evidence": "step-244-post_action_context-216dbb07.png"
+    },
+    {
+      "check": "8. Cart holds exactly one item: Onesie, $7.99, qty 1",
+      "result": "pass",
+      "expected": "One item: Sauce Labs Onesie, $7.99, quantity 1",
+      "observed": "Your Cart has one row: QTY 1, Sauce Labs Onesie, $7.99. The badge shows 1.",
+      "evidence": "step-249-post_action_context-ab79578e.png"
+    },
+    {
+      "check": "9. After Continue Shopping, Remove on Onesie: badge gone, button says Add to cart",
+      "result": "unverified",
+      "expected": "No cart badge; Onesie button says Add to cart",
+      "observed": "The last screenshot is the Products page after Continue Shopping, still with badge 1 and Onesie's button saying Remove. No screenshot shows the Remove click or what happened after it. The run status is waiting_user_input, with completed_at null.",
+      "evidence": "step-285-post_action_context-18b2e2c7.png"
+    }
+  ]
+}

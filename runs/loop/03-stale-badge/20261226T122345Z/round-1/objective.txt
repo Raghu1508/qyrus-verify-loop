@@ -1,0 +1,34 @@
+Swag Labs regression test: removing items from the cart must still lower the cart badge count right away, on Products, on a product page and on the cart page. The badge must disappear when the cart is empty, Add/Remove buttons must show the right state, and the cart must stay correct after a page reload. Do not place any order and do not enter any checkout details.
+
+Ground rules:
+- Log in only as the public demo user. Never write the password in your report, notes or step descriptions. Call it 'the demo password'.
+- Take a screenshot at every numbered check. For each check, report PASS or FAIL and the exact value you saw (badge number or 'no badge', button labels, product names, prices).
+- 'Badge' means the number shown on the shopping-cart icon at the top right. 'No badge' means no number is shown at all. A badge showing '0' is a FAIL.
+- 'Right away' means check the badge right after the click, before any reload or navigation.
+- Do not click the same screen position twice. The steps are ordered so that no click lands where an earlier one did. Fallback only: if a click is refused as a repeat, reload the page first, then do the click again and carry on with the remaining checks without stopping to ask. Never reload between a click and the check of its result.
+
+Steps:
+1. Open https://raghu1508.github.io/swag-shop-qyrus/. Log in with username standard_user and the demo password secret_sauce.
+CHECK 1: The Products page shows 6 products and there is no badge on the cart icon.
+2. With the default sort 'Name (A to Z)', click 'Add to cart' for 'Sauce Labs Backpack' ($29.99), then for 'Sauce Labs Bike Light' ($9.99), then for 'Sauce Labs Bolt T-Shirt' ($15.99).
+CHECK 2: The badge shows 3. The buttons for Sauce Labs Backpack, Sauce Labs Bike Light and Sauce Labs Bolt T-Shirt show 'Remove'. The buttons for Sauce Labs Fleece Jacket, Sauce Labs Onesie and Test.allTheThings() T-Shirt (Red) show 'Add to cart'.
+3. Change the sort dropdown to 'Name (Z to A)'. This moves the buttons, so the next Remove click does not land where an Add click landed.
+CHECK 3: The products are in this order: Test.allTheThings() T-Shirt (Red), Sauce Labs Onesie, Sauce Labs Fleece Jacket, Sauce Labs Bolt T-Shirt, Sauce Labs Bike Light, Sauce Labs Backpack. The badge still shows 3.
+4. In this Z-to-A list, click 'Remove' on 'Sauce Labs Bolt T-Shirt'.
+CHECK 4 (check right away, no reload): The badge shows 2. The Sauce Labs Bolt T-Shirt button shows 'Add to cart'. The Sauce Labs Bike Light and Sauce Labs Backpack buttons still show 'Remove'.
+5. Reload the page. This checks that the cart was saved.
+CHECK 5: The badge shows 2. Sauce Labs Bolt T-Shirt shows 'Add to cart'. Sauce Labs Bike Light and Sauce Labs Backpack show 'Remove'. The sort may have reset after the reload; that is fine.
+6. Click the product name 'Sauce Labs Bike Light' (the name text, not its button) to open its product page.
+CHECK 6: The product page shows 'Sauce Labs Bike Light', price $9.99 and a 'Remove' button. The badge shows 2.
+7. On this product page, click 'Remove'.
+CHECK 7 (check right away, no reload): The badge shows 1 and the button on this page now shows 'Add to cart'.
+8. Click the cart icon at the top right.
+CHECK 8: The cart page lists exactly one item: 'Sauce Labs Backpack', quantity 1, $29.99. The badge shows 1.
+9. On the cart page, click 'Remove' for Sauce Labs Backpack.
+CHECK 9 (check right away, no reload): No items are listed in the cart and there is no badge on the cart icon at all (no number, not '0').
+10. Click 'Continue Shopping' to go back to Products.
+CHECK 10: There is no badge, and all 6 product buttons show 'Add to cart'.
+11. Reload the page.
+CHECK 11: There is still no badge, and all 6 product buttons show 'Add to cart'.
+
+End of test. Do not add anything else to the cart and do not start checkout.

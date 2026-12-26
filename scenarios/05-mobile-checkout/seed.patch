@@ -1,0 +1,13 @@
+diff --git a/src/pages/Cart.css b/src/pages/Cart.css
+index 7e30e4e..23fd5c0 100644
+--- a/src/pages/Cart.css
++++ b/src/pages/Cart.css
+@@ -48,6 +48,8 @@
+     display: block;
+     justify-content: inherit;
+     padding: 20px 0;
++    height: 40px;
++    overflow: hidden;
+   }
+ 
+   .cart_footer .btn {

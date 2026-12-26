@@ -1,0 +1,11 @@
+I fixed the item total in `shop/src/utils/orderCalculations.js`. I haven't run the tests; they should pass now, but that's not confirmed.
+
+**The bug:** the loop used `orderTotal = InventoryData[...].price`, which replaced the total with each item's price instead of adding to it. So the item total was always just the last item's price, and tax and total were worked out from that wrong number. That's the failure in all three verifier checks.
+
+**The change:**
+- The line now adds each price to the running total (`orderTotal += price;`), so the item total is the sum of every item in the cart.
+- I tidied the loop as the issue asked: it now goes through the item ids directly and reads each price once, instead of indexing back into the list.
+- The problem_user doubling is unchanged: when `doublePrices` is set, the price is still added a second time.
+- Tax (8%, to 2 decimals) and the total (item total plus tax) are worked out the same way as before.
+
+**Tests:** this should fix the failing `orderCalculations` test and the three `CheckOutStepTwo` tests, which were all getting the "last item only" total. The page markup is the same, so no Jest snapshots need updating.

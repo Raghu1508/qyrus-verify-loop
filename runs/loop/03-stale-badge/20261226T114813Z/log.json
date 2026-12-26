@@ -1,0 +1,97 @@
+{
+  "scenario": "03-stale-badge",
+  "started": "20261226T114813Z",
+  "seeded": true,
+  "rounds": [
+    {
+      "round": 0,
+      "commit": "8af48ef",
+      "unit_tests": "pass",
+      "checks": 12,
+      "run_id": "3fd5bfe32450433287db249ded6b3cb0",
+      "qyrus_status": "waiting_user_input",
+      "qyrus_seconds": 194,
+      "verdict": "fail"
+    }
+  ],
+  "agents": [
+    {
+      "agent": "verifier",
+      "seconds": 32,
+      "cost_usd": 0.10130840000000002,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 4585,
+        "cache_read_input_tokens": 6762,
+        "output_tokens": 3163,
+        "output_tokens_details": {
+          "thinking_tokens": 1440
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 4585,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2831,
+            "cache_read_input_tokens": 5066,
+            "cache_creation_input_tokens": 1215,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1215
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      }
+    },
+    {
+      "agent": "verifier",
+      "seconds": 45,
+      "cost_usd": 0.3795012,
+      "usage": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 34898,
+        "cache_read_input_tokens": 73046,
+        "output_tokens": 4283,
+        "output_tokens_details": {
+          "thinking_tokens": 788
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 34898,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2455,
+            "cache_read_input_tokens": 29062,
+            "cache_creation_input_tokens": 7532,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 7532
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      }
+    }
+  ],
+  "outcome": "unverified in round 0: no check failed, but some had no screenshot proof",
+  "finished": "20261226T115908Z"
+}

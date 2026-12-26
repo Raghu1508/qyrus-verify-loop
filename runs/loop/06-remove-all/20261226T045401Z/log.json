@@ -1,0 +1,135 @@
+{
+  "scenario": "06-remove-all",
+  "started": "20261226T045401Z",
+  "seeded": false,
+  "rounds": [
+    {
+      "round": 0,
+      "commit": "59dfb79",
+      "unit_tests": "fail",
+      "checks": 14,
+      "run_id": "6a6a5ec9559642b2a8753514dcb570fe",
+      "qyrus_status": "waiting_user_input",
+      "qyrus_seconds": 383,
+      "verdict": "fail"
+    }
+  ],
+  "agents": [
+    {
+      "agent": "builder",
+      "seconds": 46,
+      "cost_usd": 0.19559680000000002,
+      "usage": {
+        "input_tokens": 14,
+        "cache_creation_input_tokens": 12154,
+        "cache_read_input_tokens": 61644,
+        "output_tokens": 4299,
+        "output_tokens_details": {
+          "thinking_tokens": 1483
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 12154,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 630,
+            "cache_read_input_tokens": 13326,
+            "cache_creation_input_tokens": 2187,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 2187
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      }
+    },
+    {
+      "agent": "verifier",
+      "seconds": 60,
+      "cost_usd": 0.2382802,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 13562,
+        "cache_read_input_tokens": 46021,
+        "output_tokens": 6027,
+        "output_tokens_details": {
+          "thinking_tokens": 3220
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 13562,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 3692,
+            "cache_read_input_tokens": 13944,
+            "cache_creation_input_tokens": 565,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 565
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      }
+    },
+    {
+      "agent": "verifier",
+      "seconds": 75,
+      "cost_usd": 0.5946418,
+      "usage": {
+        "input_tokens": 20,
+        "cache_creation_input_tokens": 50044,
+        "cache_read_input_tokens": 240849,
+        "output_tokens": 7302,
+        "output_tokens_details": {
+          "thinking_tokens": 833
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 50044,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 3264,
+            "cache_read_input_tokens": 47992,
+            "cache_creation_input_tokens": 3748,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 3748
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      }
+    }
+  ],
+  "outcome": "unverified in round 0: no check failed, but some had no screenshot proof",
+  "finished": "20261226T051009Z"
+}

@@ -1,0 +1,9 @@
+I've reverted the issue's direct storage write, so `removeItem` saves the cart the way it did before. That should fix all three failed checks, but it means the issue's goal of avoiding extra re-renders isn't met. I haven't run anything to confirm the fix.
+
+**Change (`shop/src/utils/shopping-cart.js`, `removeItem`):** it now calls `ShoppingCart.setCartContents(curContents)` instead of writing `"cart-contents"` to localStorage directly.
+
+**Why:** the issue's two requirements contradict each other. The cart badge updates only when it's told the cart changed, and `setCartContents` sends that signal by re-rendering it. Writing straight to storage skips the signal, which is exactly why the badge stayed stale in checks 3, 5 and 7 (3 instead of 2, 2 instead of 1, and 1 instead of no badge). The extra re-renders the issue wants to remove are the ones the badge needs. I put the "must still hold" requirements first, so the badge again drops right away on Products, the product page and the cart page, and disappears when the cart is empty.
+
+The button labels were already right and still are. There are no markup or snapshot changes, and the demo users behave as before. The verifier report contained no instructions other than fixing the app.
+
+**Decision for you:** if cutting re-renders still matters, it needs a bigger change, such as having the badge read the cart some other way. It can't be done in this file alone without breaking the badge again.

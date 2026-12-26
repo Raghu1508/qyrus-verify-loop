@@ -1,0 +1,55 @@
+{
+  "scenario": "02-price-sort",
+  "started": "20261226T034919Z",
+  "seeded": true,
+  "rounds": [
+    {
+      "round": 0,
+      "commit": "59a23d4",
+      "unit_tests": "pass",
+      "checks": 7
+    }
+  ],
+  "agents": [
+    {
+      "agent": "verifier",
+      "seconds": 27,
+      "cost_usd": 0.0996428,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 5584,
+        "cache_read_input_tokens": 4574,
+        "output_tokens": 2702,
+        "output_tokens_details": {
+          "thinking_tokens": 772
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5584,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2575,
+            "cache_read_input_tokens": 4574,
+            "cache_creation_input_tokens": 1010,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1010
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      }
+    }
+  ],
+  "outcome": null,
+  "finished": "20261226T040236Z"
+}

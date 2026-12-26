@@ -1,0 +1,4 @@
+  ● Console
+FAIL src/pages/__tests__/CheckOutStepOne.tests.js
+  ● CheckOutStepOne › should set the no zip code state when the checkout button is being pressed
+Tests:       1 failed, 99 passed, 100 total

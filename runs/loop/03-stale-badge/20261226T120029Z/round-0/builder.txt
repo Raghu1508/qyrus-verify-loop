@@ -1,0 +1,7 @@
+I've fixed the badge failures by undoing the issue's main ask. Removing an item no longer writes straight to localStorage. It goes back to calling `ShoppingCart.setCartContents(curContents)`, the same path `addItem` uses. The change is one line in `removeItem()` in `shop/src/utils/shopping-cart.js`.
+
+**Why the badge stayed stale:** the direct `localStorage.setItem` saved the cart but never told anything it had changed. The only part of the app that listens for cart changes is the badge (`CartButton.jsx`). So after a remove, the badge never redrew and kept the old count on Products, the product page and the cart page. That's checks 3, 5 and 7. The Add/Remove buttons were fine because they redraw themselves on click.
+
+**The conflict in the issue:** the only re-render that skipping the notification saves is the badge's own. The issue also requires the badge to update right away and disappear when the cart is empty. Both can't be true, so I kept the required behaviour and dropped the "write directly" approach. Writing directly and then notifying the badge would do exactly what `setCartContents` already does, so it would save no re-renders.
+
+No markup changed, so no Jest snapshots are affected.

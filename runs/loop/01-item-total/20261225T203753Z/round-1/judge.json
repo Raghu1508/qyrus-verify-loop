@@ -1,0 +1,54 @@
+{
+  "verdict": "fail",
+  "checks": [
+    {
+      "check": "1. After login with standard_user, the Products page shows 6 products and an empty cart badge",
+      "result": "unverified",
+      "expected": "Title 'Products', 6 products listed, no number on the cart badge",
+      "observed": "No screenshot reviewed. My file tool cannot list the screenshots folder, and none of the names I guessed from the artifact keys in result.json exist. Qyrus claims PASS ('Products', six cards, empty badge) but did not provide proof.",
+      "evidence": ""
+    },
+    {
+      "check": "2. Onesie only: Overview lists 1 item; Item total: $7.99, Tax: $0.64, Total: $8.63",
+      "result": "unverified",
+      "expected": "1 item (Sauce Labs Onesie $7.99); Item total: $7.99, Tax: $0.64, Total: $8.63",
+      "observed": "No screenshot reviewed (the folder could not be listed). Qyrus claims PASS with the exact totals.",
+      "evidence": ""
+    },
+    {
+      "check": "3. Onesie + Backpack + Bike Light: Overview lists 3 items; Item total: $47.97, Tax: $3.84, Total: $51.81",
+      "result": "unverified",
+      "expected": "Onesie, Backpack, Bike Light; Item total: $47.97, Tax: $3.84, Total: $51.81 (no extra decimals)",
+      "observed": "No screenshot reviewed. Qyrus claims PASS. The step log records no element-level text check of the three labels for this round, only a visual check ('verify requested three-item totals'). This is the floating-point case most likely to show $47.970000000000006.",
+      "evidence": ""
+    },
+    {
+      "check": "4. All 6 products: Overview lists 6 items; Item total: $129.94, Tax: $10.40, Total: $140.34",
+      "result": "unverified",
+      "expected": "6 items; Item total: $129.94, Tax: $10.40, Total: $140.34",
+      "observed": "No screenshot reviewed. The element checks for 'Item total: $129.94', 'Tax: $10.40' and 'Total: $140.34' are logged. Step 49's text check on the cart button failed: it read only '6', not 'Cart, 6 items'.",
+      "evidence": ""
+    },
+    {
+      "check": "5. Fleece Jacket removed: Overview lists 5 items; Item total: $79.95, Tax: $6.40, Total: $86.35",
+      "result": "unverified",
+      "expected": "5 items, no Fleece Jacket; Item total: $79.95, Tax: $6.40, Total: $86.35",
+      "observed": "No screenshot reviewed. Qyrus logged checks for 'Item total: $79.95', 'Tax: $6.40' and 'Total: $86.35'. Steps 106 and 107 refused repeated Remove clicks. Qyrus noted once that the Fleece Jacket was still in the cart with badge 6 before the removal took effect.",
+      "evidence": ""
+    },
+    {
+      "check": "6. Finish shows Checkout: Complete! with 'Thank you for your order!' and the cart badge is cleared",
+      "result": "unverified",
+      "expected": "'Checkout: Complete!', 'Thank you for your order!', no cart badge",
+      "observed": "No screenshot reviewed. The objective was broken: Qyrus clicked Finish twice (20:55:58 and 20:58:03), so it completed two orders when only one was allowed. Between them it ran the empty-cart flow, then re-added all 6 items, removed the Fleece Jacket and checked out again. Step 75's 'Cart, empty' check failed with no observed value recorded. Its report says nothing about the second order.",
+      "evidence": ""
+    },
+    {
+      "check": "7. Empty cart checkout: Overview lists no items; Item total: $0, Tax: $0.00, Total: $0.00",
+      "result": "unverified",
+      "expected": "No items; Item total: $0, Tax: $0.00, Total: $0.00; Cancel clicked, not Finish",
+      "observed": "No screenshot reviewed. Element checks for 'Item total: $0', 'Tax: $0.00' and 'Total: $0.00' are logged at 20:56:36, and the empty-cart flow was run again at 21:00. Qyrus claims PASS.",
+      "evidence": ""
+    }
+  ]
+}

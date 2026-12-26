@@ -1,0 +1,47 @@
+{
+  "verdict": "fail",
+  "checks": [
+    {
+      "check": "1. After logging in as standard_user, the Products page is shown and the cart has no badge",
+      "result": "pass",
+      "expected": "Products page, cart icon with no count badge",
+      "observed": "Products page shows 6 items, sorted Name (A to Z). The cart icon has no badge.",
+      "evidence": "step-018-post_action_context-f5956418.png"
+    },
+    {
+      "check": "2. With 1 item (Sauce Labs Backpack $29.99), Overview shows Item total: $29.99, Tax: $2.40, Total: $32.39",
+      "result": "pass",
+      "expected": "1 item (Sauce Labs Backpack $29.99); Item total: $29.99, Tax: $2.40, Total: $32.39",
+      "observed": "Checkout: Overview lists only Sauce Labs Backpack $29.99 (qty 1), badge 1. Item total: $29.99, Tax: $2.40, Total: $32.39.",
+      "evidence": "step-062-post_action_context-b3cd68ee.png"
+    },
+    {
+      "check": "3. After adding Sauce Labs Bike Light and Sauce Labs Bolt T-Shirt, the cart badge shows 3",
+      "result": "pass",
+      "expected": "Cart badge 3",
+      "observed": "Cart badge shows 3. Seen on the next Checkout: Overview screen, which lists Backpack, Bike Light and Bolt T-Shirt. There is no downloaded screenshot of the Products page at the moment of the check.",
+      "evidence": "step-126-post_action_context-4f5bed59.png"
+    },
+    {
+      "check": "4. With 3 items (Backpack $29.99, Bike Light $9.99, Bolt T-Shirt $15.99), Overview lists all 3 and shows Item total: $55.97, Tax: $4.48, Total: $60.45",
+      "result": "fail",
+      "expected": "3 items listed; Item total: $55.97, Tax: $4.48, Total: $60.45",
+      "observed": "All 3 items are listed: Backpack $29.99, Bike Light $9.99, Bolt T-Shirt $15.99 (badge 3). But the page shows Item total: $15.99, Tax: $1.28, Total: $17.27. The item total equals only the last item's price, not the sum.",
+      "evidence": "step-126-post_action_context-4f5bed59.png"
+    },
+    {
+      "check": "5. After removing Bike Light, the badge shows 2 and Overview lists Backpack and Bolt T-Shirt with Item total: $45.98, Tax: $3.68, Total: $49.66",
+      "result": "fail",
+      "expected": "Badge 2; Backpack and Bolt T-Shirt listed; Item total: $45.98, Tax: $3.68, Total: $49.66",
+      "observed": "Badge 2. Backpack $29.99 and Bolt T-Shirt $15.99 are listed. But the page shows Item total: $15.99, Tax: $1.28, Total: $17.27. Again only the last item's price.",
+      "evidence": "step-178-post_action_context-e6edae41.png"
+    },
+    {
+      "check": "6. Finish shows 'Thank you for your order!' and the cart badge is gone",
+      "result": "pass",
+      "expected": "'Thank you for your order!' and no cart badge",
+      "observed": "The Checkout: Complete! page shows 'Thank you for your order!'. The cart icon has no badge.",
+      "evidence": "step-196-post_action_context-914a8d7e.png"
+    }
+  ]
+}

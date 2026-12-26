@@ -1,0 +1,47 @@
+{
+  "verdict": "fail",
+  "checks": [
+    {
+      "check": "1. After login with standard_user, the Products page is shown and the cart icon has no number.",
+      "result": "pass",
+      "expected": "Products page, cart icon with no number",
+      "observed": "Products page shows all 6 products and every button reads 'Add to cart'. The cart icon has no number. Qyrus's own FAIL for steps 5 and 6 came from bad element checks (it looked for 'Products' on the Open Menu button), not from the app.",
+      "evidence": "step-018-post_action_context-f91e43ef.png"
+    },
+    {
+      "check": "2. Only Sauce Labs Backpack in the cart: Checkout: Overview lists only that item and shows Item total $29.99, Tax $2.40, Total $32.39.",
+      "result": "pass",
+      "expected": "Only Backpack; Item total $29.99, Tax $2.40, Total $32.39",
+      "observed": "Checkout: Overview lists only Sauce Labs Backpack $29.99 and the cart icon shows 1. Item total: $29.99, Tax: $2.40, Total: $32.39.",
+      "evidence": "step-076-post_action_context-e1669c49.png"
+    },
+    {
+      "check": "3. Backpack, Bike Light and Bolt T-Shirt in the cart (icon shows 3): Checkout: Overview lists those 3 items and shows Item total $55.97, Tax $4.48, Total $60.45.",
+      "result": "fail",
+      "expected": "3 items; Item total $55.97, Tax $4.48, Total $60.45",
+      "observed": "Cart icon shows 3. The overview lists Backpack $29.99, Bike Light $9.99 and Bolt T-Shirt $15.99, but shows Item total: $15.99, Tax: $1.28, Total: $17.27. The item total equals only the last item's price.",
+      "evidence": "step-134-post_action_context-283b9627.png"
+    },
+    {
+      "check": "4. All 6 products in the cart (icon shows 6): Checkout: Overview lists all 6 items and shows Item total $129.94, Tax $10.40, Total $140.34.",
+      "result": "fail",
+      "expected": "6 items; Item total $129.94, Tax $10.40, Total $140.34",
+      "observed": "All 6 products show 'Remove' on the Products page. The overview, scrolled down, shows Onesie, Test.allTheThings() T-Shirt (Red) and Fleece Jacket $49.99, then Item total: $49.99, which is again only the last item's price. Tax and Total are cut off in this screenshot; Qyrus reported $4.00 and $53.99. No screenshot shows the top of the overview or the number on the cart icon.",
+      "evidence": "step-210-post_action_context-d891ef65.png; step-223-post_action_context-8de44fc8.png"
+    },
+    {
+      "check": "5. Fleece Jacket and Bolt T-Shirt removed (icon shows 4): Checkout: Overview lists Backpack, Bike Light, Onesie and Test.allTheThings() T-Shirt (Red) and shows Item total $63.96, Tax $5.12, Total $69.08.",
+      "result": "fail",
+      "expected": "4 items; Item total $63.96, Tax $5.12, Total $69.08",
+      "observed": "The cart shows those 4 items and the icon shows 4. The overview, scrolled down, shows Onesie and Red T-Shirt, then Item total: $15.99, Tax: $1.28, Total: $17.27, which is only the last item's price.",
+      "evidence": "step-398-post_action_context-60e31461.png; step-433-post_action_context-6b68315c.png"
+    },
+    {
+      "check": "6. After Finish, Checkout: Complete! shows 'Thank you for your order!' and the cart icon has no number.",
+      "result": "pass",
+      "expected": "'Thank you for your order!' and cart icon with no number",
+      "observed": "The Checkout: Complete! page shows 'Thank you for your order!' and the cart icon has no number. Qyrus's step 91 FAIL came from its element check, not from the screen.",
+      "evidence": "step-445-post_action_context-1c44cf7f.png"
+    }
+  ]
+}

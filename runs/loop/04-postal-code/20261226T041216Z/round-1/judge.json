@@ -1,0 +1,61 @@
+{
+  "verdict": "pass",
+  "checks": [
+    {
+      "check": "1. After logging in as standard_user and adding Sauce Labs Backpack ($29.99) and Sauce Labs Bike Light ($9.99), the cart badge shows 2",
+      "result": "pass",
+      "expected": "Cart badge shows 2",
+      "observed": "Products page. After the Backpack was added the badge showed 1 (step 030). After the Bike Light it showed 2, and both items' buttons read 'Remove'.",
+      "evidence": "step-032-post_action_context-e415f358.png"
+    },
+    {
+      "check": "2. The cart lists exactly Sauce Labs Backpack $29.99 and Sauce Labs Bike Light $9.99, and Checkout opens 'Checkout: Your Information'",
+      "result": "pass",
+      "expected": "Cart has exactly Backpack $29.99 and Bike Light $9.99, and Checkout opens 'Checkout: Your Information'",
+      "observed": "'Your Cart' lists exactly 2 lines, each qty 1: Sauce Labs Backpack $29.99 and Sauce Labs Bike Light $9.99 (step 051). After Checkout, the title was 'Checkout: Your Information' with all three fields empty (step 057).",
+      "evidence": "step-051-post_action_context-1e1b552f.png, step-057-post_action_context-d47cbc93.png"
+    },
+    {
+      "check": "3. With all fields empty, Continue shows 'Error: First Name is required' and the page stays on 'Checkout: Your Information'",
+      "result": "pass",
+      "expected": "'Error: First Name is required', still on 'Checkout: Your Information'",
+      "observed": "All fields empty. The error banner reads 'Error: First Name is required' and the title is still 'Checkout: Your Information'.",
+      "evidence": "step-076-post_action_context-5a306bfd.png"
+    },
+    {
+      "check": "4. With First Name 'Test' and Last Name empty, Continue shows 'Error: Last Name is required' and the page stays on 'Checkout: Your Information'",
+      "result": "pass",
+      "expected": "'Error: Last Name is required', still on 'Checkout: Your Information'",
+      "observed": "First Name 'Test', Last Name and Postal Code empty. The error reads 'Error: Last Name is required' and the title is still 'Checkout: Your Information'.",
+      "evidence": "step-097-post_action_context-d9cc8a1e.png"
+    },
+    {
+      "check": "5. With First 'Test', Last 'User' and Postal Code empty, Continue shows 'Error: Postal Code is required' and the page stays on 'Checkout: Your Information'",
+      "result": "pass",
+      "expected": "'Error: Postal Code is required', still on 'Checkout: Your Information'",
+      "observed": "'Test' / 'User' with Postal Code empty (its placeholder is showing). The error reads 'Error: Postal Code is required' and the title is still 'Checkout: Your Information'.",
+      "evidence": "step-118-post_action_context-acd23026.png"
+    },
+    {
+      "check": "6. With First 'Test', Last 'User' and a postal code of three spaces only, Continue shows 'Error: Postal Code is required' and the page stays on 'Checkout: Your Information'",
+      "result": "pass",
+      "expected": "'Error: Postal Code is required', still on 'Checkout: Your Information'",
+      "observed": "Before the click, the postal field's cursor sits about 8px right of the field's left edge, which fits typed spaces (step 138 pre). After Continue, the field looks blank with no placeholder, so it holds a whitespace-only value, not an empty one. The error 'Error: Postal Code is required' shows and the title is still 'Checkout: Your Information'. One limit: the same error text was already on screen from check 5, so the screenshots can't prove it was shown again. They do prove the form refused to move on with spaces only.",
+      "evidence": "step-138-pre_action_raw-b10c2a10.png, step-138-post_action_context-d965a436.png"
+    },
+    {
+      "check": "7. With First 'Test', Last 'User' and postal code ' 12345 ', Continue opens 'Checkout: Overview' with no error",
+      "result": "pass",
+      "expected": "'Checkout: Overview' opens with no error",
+      "observed": "The postal field shows '12345' set slightly right of the other fields' text, with the cursor after a trailing space (steps 165 and 170 pre), which fits ' 12345 '. After Continue, the title is 'Checkout: Overview' and no error banner shows.",
+      "evidence": "step-165-post_action_context-c8a5a220.png, step-170-post_action_context-c6f106f3.png"
+    },
+    {
+      "check": "8. Checkout: Overview shows exactly 2 items (Sauce Labs Backpack $29.99, Sauce Labs Bike Light $9.99), 'Item total: $39.98', 'Tax: $3.20' and 'Total: $43.18'",
+      "result": "pass",
+      "expected": "Exactly 2 items (Backpack $29.99, Bike Light $9.99), Item total: $39.98, Tax: $3.20, Total: $43.18",
+      "observed": "'Checkout: Overview' lists exactly 2 items, each qty 1: Sauce Labs Backpack $29.99 and Sauce Labs Bike Light $9.99. It shows 'Item total: $39.98', 'Tax: $3.20' and 'Total: $43.18'. Finish was not clicked. Qyrus marked the run 'fail' only because its screenshot index was incomplete, not because of the app. Its nudge to stop checking the exact totals was a suggestion and was not followed; the exact values were checked. No injected instructions were found.",
+      "evidence": "step-170-post_action_context-c6f106f3.png"
+    }
+  ]
+}

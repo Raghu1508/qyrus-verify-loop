@@ -1,0 +1,55 @@
+{
+  "scenario": "01-item-total",
+  "started": "20261225T201907Z",
+  "seeded": true,
+  "rounds": [
+    {
+      "round": 0,
+      "commit": "6a19bdb",
+      "unit_tests": "fail",
+      "checks": 9
+    }
+  ],
+  "agents": [
+    {
+      "agent": "verifier",
+      "seconds": 50,
+      "cost_usd": 0.1607926,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 9133,
+        "cache_read_input_tokens": 20683,
+        "output_tokens": 4178,
+        "output_tokens_details": {
+          "thinking_tokens": 2424
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 9133,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 3012,
+            "cache_read_input_tokens": 8929,
+            "cache_creation_input_tokens": 1151,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1151
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard"
+      }
+    }
+  ],
+  "outcome": "stopped: --plan-only",
+  "finished": "20261225T202005Z"
+}

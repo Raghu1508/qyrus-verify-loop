@@ -1,0 +1,15 @@
+Verify the cart page footer on Swag Labs after a CSS change that sets a fixed height of 40px with overflow hidden on .cart_footer at screen widths of 900px or less. The main risk is that the 'Checkout' button, which sits below 'Continue Shopping' on phones, is cut off or hidden. Use only the public demo account: username standard_user, password secret_sauce. Do not write the password in any report, step log or screenshot caption. Do not fill in checkout information and do not place any order.
+
+PART A: PHONE WIDTH. Set the browser viewport to 390 x 844 before doing anything else.
+1. Open https://raghu1508.github.io/swag-shop-qyrus/ and log in as standard_user. Expected: the page title reads 'Products'. Take a screenshot.
+2. Click 'Add to cart' on 'Sauce Labs Backpack' ($29.99) and on 'Sauce Labs Bike Light' ($9.99), then tap the cart icon at the top right. Expected: the 'Your Cart' page opens, the cart badge shows 2, and exactly 2 items are listed: 'Sauce Labs Backpack' at $29.99 and 'Sauce Labs Bike Light' at $9.99, each with quantity 1. Take a screenshot.
+3. Scroll down to the bottom of the cart item list. Expected: the 'Continue Shopping' button is fully visible, with its whole outline and label showing and no part cut off or hidden. Take a screenshot of the cart footer area.
+4. In the same footer area, look for the 'Checkout' button below 'Continue Shopping'. Expected: the 'Checkout' button is fully visible, with its whole green button and the label 'Checkout' showing, not cut off, not covered by the page footer and not missing. Report exactly what is visible, for example 'fully visible', 'partly cut off' or 'not visible'. Take a screenshot of the cart footer area.
+5. Tap 'Continue Shopping'. Expected: the 'Products' page opens and the cart badge still shows 2. Take a screenshot.
+6. Tap the cart icon again, scroll to the footer, and tap the 'Checkout' button. Do not use any other route, URL or keyboard shortcut to get there. Expected: the page titled 'Checkout: Your Information' opens, showing First Name, Last Name and Zip/Postal Code fields. If 'Checkout' could not be seen or tapped, report FAIL and say why. Take a screenshot.
+
+PART B: DESKTOP WIDTH. Set the viewport to 1280 x 800.
+7. Go to the cart, which should still hold the same 2 items. Expected: 'Continue Shopping' and 'Checkout' are both fully visible on one horizontal row in the cart footer, with 'Continue Shopping' at the left and 'Checkout' at the right. Take a screenshot.
+8. Click 'Checkout'. Expected: the page titled 'Checkout: Your Information' opens. Take a screenshot. Stop here and do not fill in the form.
+
+Report each numbered check as PASS or FAIL and include the actual value or state you saw (page title, badge count, item names and prices, button visibility, button position). Take a screenshot at every check.

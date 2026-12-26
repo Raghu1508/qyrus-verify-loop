@@ -1,0 +1,103 @@
+{
+  "verdict": "fail",
+  "checks": [
+    {
+      "check": "1. After logging in as standard_user, the Products page shows 6 products, all with \"Add to cart\", and there is no cart badge",
+      "result": "pass",
+      "expected": "6 products, all \"Add to cart\", no badge",
+      "observed": "Products page shows 6 products: Backpack $29.99, Bike Light $9.99, Bolt T-Shirt $15.99, Fleece Jacket $49.99, Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99. All read \"Add to cart\" and the cart icon has no badge. Some images were still loading.",
+      "evidence": "step-018-post_action_context-daf21876.png"
+    },
+    {
+      "check": "2. The cart page with an empty cart shows no items and NO \"Remove all\" button; \"Continue Shopping\" and \"Checkout\" are visible",
+      "result": "pass",
+      "expected": "No rows, no \"Remove all\", \"Continue Shopping\" and \"Checkout\" visible",
+      "observed": "\"Your Cart\" shows only the QTY/Description header and no rows. The footer has only \"Continue Shopping\" (left) and \"Checkout\" (right). No \"Remove all\" and no badge.",
+      "evidence": "step-035-post_action_context-e96be837.png"
+    },
+    {
+      "check": "3. \"Continue Shopping\" goes back to the Products page",
+      "result": "pass",
+      "expected": "Products page",
+      "observed": "Products page with all 6 products shown",
+      "evidence": "step-052-post_action_context-aa313d07.png"
+    },
+    {
+      "check": "4. After adding Backpack, Bike Light and Onesie, the badge shows 3, those three read \"Remove\", and the other three read \"Add to cart\"",
+      "result": "pass",
+      "expected": "Badge 3; Backpack, Bike Light and Onesie read \"Remove\"; Bolt T-Shirt, Fleece Jacket and Red T-Shirt read \"Add to cart\"",
+      "observed": "Badge shows 3. Backpack, Bike Light and Onesie read \"Remove\". Bolt T-Shirt, Fleece Jacket and Test.allTheThings() T-Shirt (Red) read \"Add to cart\". The badge went 1, then 2, then 3 across the three adds.",
+      "evidence": "step-077-post_action_context-c7815164.png"
+    },
+    {
+      "check": "5. The cart lists exactly Sauce Labs Backpack $29.99, Sauce Labs Bike Light $9.99 and Sauce Labs Onesie $7.99; \"Remove all\" is visible next to \"Continue Shopping\", and \"Checkout\" is visible",
+      "result": "pass",
+      "expected": "3 rows: Backpack $29.99, Bike Light $9.99, Onesie $7.99; \"Remove all\" next to \"Continue Shopping\"; \"Checkout\" visible",
+      "observed": "Exactly 3 rows: Sauce Labs Backpack $29.99, Sauce Labs Bike Light $9.99, Sauce Labs Onesie $7.99, badge 3. The footer reads, left to right: \"Continue Shopping\", \"Remove all\" (centered), \"Checkout\". So \"Remove all\" is the button right after \"Continue Shopping\", with a gap between them. Qyrus marked its own adjacency claim as failed for this layout. The screenshot shows the expected state, so I count it as a pass.",
+      "evidence": "step-094-post_action_context-0d239e0c.png"
+    },
+    {
+      "check": "6. Removing Bike Light in the cart leaves exactly 2 rows (Backpack, Onesie), the badge shows 2, and \"Remove all\" is still visible",
+      "result": "pass",
+      "expected": "2 rows (Backpack, Onesie), badge 2, \"Remove all\" visible",
+      "observed": "Rows: Sauce Labs Backpack $29.99 and Sauce Labs Onesie $7.99. Badge shows 2. \"Continue Shopping\", \"Remove all\" and \"Checkout\" are all visible.",
+      "evidence": "step-118-post_action_context-827dd92c.png"
+    },
+    {
+      "check": "7. At phone width 375x812, \"Continue Shopping\", \"Remove all\" and \"Checkout\" are fully visible, readable and not overlapping",
+      "result": "unverified",
+      "expected": "At 375x812, all three footer buttons fully visible, readable and not overlapping",
+      "observed": "No phone-width screenshot exists. The result JSON says the viewport stayed 1919x992 after a window.resizeTo(375, 812) attempt, and Qyrus reported this check as FAIL. Every screenshot is desktop width. The 1919x992 frame is the empty cart after reload. The phone layout was never shown.",
+      "evidence": "none"
+    },
+    {
+      "check": "8. \"Remove all\" empties the cart: no rows, no badge, and the \"Remove all\" button is gone; \"Continue Shopping\" and \"Checkout\" are still visible",
+      "result": "pass",
+      "expected": "No rows, no badge, no \"Remove all\"; \"Continue Shopping\" and \"Checkout\" visible",
+      "observed": "Before the action: 2 rows, badge 2, \"Remove all\" visible. After: no rows, no badge, only \"Continue Shopping\" and \"Checkout\" in the footer.",
+      "evidence": "step-149-post_action_context-a38623d9.png (before: step-149-pre_action_raw-63ed4ee3.png)"
+    },
+    {
+      "check": "9. After reloading, the cart is still empty, with no badge and no \"Remove all\"",
+      "result": "pass",
+      "expected": "Empty cart, no badge, no \"Remove all\" after reload",
+      "observed": "After the reload (shown in a 1919x992 frame), \"Your Cart\" has no rows, no badge, and only \"Continue Shopping\" and \"Checkout\"",
+      "evidence": "step-167-post_action_context-a5872f21.png"
+    },
+    {
+      "check": "10. Back on Products, all 6 products show \"Add to cart\" and there is no badge",
+      "result": "pass",
+      "expected": "All 6 show \"Add to cart\", no badge",
+      "observed": "All 6 products read \"Add to cart\" and the cart icon has no badge",
+      "evidence": "step-184-post_action_context-eccf5514.png"
+    },
+    {
+      "check": "11. With only Fleece Jacket ($49.99) in the cart, removing it from its row clears the list and the badge, and \"Remove all\" disappears without a reload",
+      "result": "pass",
+      "expected": "1 row Fleece Jacket $49.99 with \"Remove all\"; after Remove: no rows, no badge, no \"Remove all\"",
+      "observed": "On Products, badge 1 and Fleece Jacket reads \"Remove\" (step-201). The cart shows 1 row, Sauce Labs Fleece Jacket $49.99, badge 1, with \"Remove all\" visible (step-206). After Remove: no rows, no badge, only \"Continue Shopping\" and \"Checkout\" (step-217). The screenshots can't prove there was no reload; Qyrus says there wasn't.",
+      "evidence": "step-206-post_action_context-a75774f0.png, step-217-post_action_context-59e78597.png"
+    },
+    {
+      "check": "12. With the Bolt T-Shirt and Test.allTheThings() T-Shirt (Red) in the cart (badge 2), \"Checkout\" opens \"Checkout: Your Information\"",
+      "result": "pass",
+      "expected": "Cart has the 2 shirts with badge 2; \"Checkout\" opens \"Checkout: Your Information\"",
+      "observed": "The cart shows Sauce Labs Bolt T-Shirt $15.99 and Test.allTheThings() T-Shirt (Red) $15.99 with badge 2 (step-248). After Checkout, the \"Checkout: Your Information\" page shows the First Name, Last Name and Zip/Postal Code fields (step-265).",
+      "evidence": "step-248-post_action_context-7ed13217.png, step-265-post_action_context-44bde0fb.png"
+    },
+    {
+      "check": "13. The overview lists both shirts at $15.99 and shows Item total: $31.98, Tax: $2.56, Total: $34.54",
+      "result": "pass",
+      "expected": "Bolt T-Shirt $15.99, Red T-Shirt $15.99, Item total: $31.98, Tax: $2.56, Total: $34.54",
+      "observed": "\"Checkout: Overview\" lists Sauce Labs Bolt T-Shirt $15.99 and Test.allTheThings() T-Shirt (Red) $15.99, then \"Item total: $31.98\", \"Tax: $2.56\" and \"Total: $34.54\"",
+      "evidence": "step-282-post_action_context-2e045e4b.png"
+    },
+    {
+      "check": "14. \"Finish\" shows the order-complete page and the cart badge is gone",
+      "result": "pass",
+      "expected": "Order-complete page, no badge",
+      "observed": "The page is titled \"Checkout: Complete!\" with the heading \"Thank you for your order!\". The cart icon has no badge. Before Finish, the badge showed 2.",
+      "evidence": "step-299-post_action_context-dd867d51.png"
+    }
+  ]
+}

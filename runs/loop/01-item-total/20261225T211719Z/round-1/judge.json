@@ -1,0 +1,61 @@
+{
+  "verdict": "pass",
+  "checks": [
+    {
+      "check": "1. After login, Products lists 6 products and the cart has no badge (after clearing any leftover items)",
+      "result": "pass",
+      "expected": "6 products listed, no cart badge",
+      "observed": "Products page lists 6 products: Backpack $29.99, Bike Light $9.99, Bolt T-Shirt $15.99, Fleece Jacket $49.99, Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99. Every button reads 'Add to cart' and the cart icon has no badge. Cart opened empty (step-040).",
+      "evidence": "step-079-post_action_context-95707d84.png"
+    },
+    {
+      "check": "2. Empty cart Overview: 'Item total: $0', 'Tax: $0.00', 'Total: $0.00'",
+      "result": "pass",
+      "expected": "Item total: $0, Tax: $0.00, Total: $0.00",
+      "observed": "Checkout: Overview with no items: 'Item total: $0', 'Tax: $0.00', 'Total: $0.00'",
+      "evidence": "step-062-post_action_context-1652556e.png"
+    },
+    {
+      "check": "3. Backpack only: badge 1; Overview lists Backpack $29.99; 'Item total: $29.99', 'Tax: $2.40', 'Total: $32.39'",
+      "result": "pass",
+      "expected": "Badge 1; Backpack $29.99; Item total: $29.99, Tax: $2.40, Total: $32.39",
+      "observed": "Badge 1 on Products (step-084). Overview lists only Sauce Labs Backpack $29.99; 'Item total: $29.99', 'Tax: $2.40', 'Total: $32.39'",
+      "evidence": "step-111-post_action_context-9521fc4c.png"
+    },
+    {
+      "check": "4. Backpack + Bike Light: badge 2; Overview lists both; 'Item total: $39.98', 'Tax: $3.20', 'Total: $43.18'",
+      "result": "pass",
+      "expected": "Badge 2; Backpack $29.99 and Bike Light $9.99; Item total: $39.98, Tax: $3.20, Total: $43.18",
+      "observed": "Badge 2 (step-133). Overview lists Backpack $29.99 and Bike Light $9.99; 'Item total: $39.98', 'Tax: $3.20', 'Total: $43.18'",
+      "evidence": "step-160-post_action_context-17c3b893.png"
+    },
+    {
+      "check": "5. After removing Bike Light in cart: badge 1, only Backpack in cart; Overview 'Item total: $29.99', 'Tax: $2.40', 'Total: $32.39'",
+      "result": "pass",
+      "expected": "Badge 1, only Backpack in cart; Item total: $29.99, Tax: $2.40, Total: $32.39",
+      "observed": "After Remove: cart shows only Sauce Labs Backpack $29.99 with badge 1 (step-187). Overview: 'Item total: $29.99', 'Tax: $2.40', 'Total: $32.39'",
+      "evidence": "step-187-post_action_context-570207f5.png, step-221-post_action_context-26da0828.png"
+    },
+    {
+      "check": "6. After adding the remaining five products: badge 6",
+      "result": "pass",
+      "expected": "Badge 6",
+      "observed": "Products page: all six buttons read 'Remove' and the cart badge shows 6",
+      "evidence": "step-254-post_action_context-3ad32732.png"
+    },
+    {
+      "check": "7. All six items Overview: 6 products listed; 'Item total: $129.94', 'Tax: $10.40', 'Total: $140.34'",
+      "result": "pass",
+      "expected": "6 products with prices; Item total: $129.94, Tax: $10.40, Total: $140.34",
+      "observed": "Full-page Overview lists Backpack $29.99, Bike Light $9.99, Bolt T-Shirt $15.99, Fleece Jacket $49.99, Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99, each qty 1; 'Item total: $129.94', 'Tax: $10.40', 'Total: $140.34'",
+      "evidence": "step-293-pre_action_raw-bb13de9f.png"
+    },
+    {
+      "check": "8. Finish: order-complete page ('Checkout: Complete!' with thank-you message) shown and cart badge cleared",
+      "result": "pass",
+      "expected": "'Checkout: Complete!' page with thank-you message; no cart badge",
+      "observed": "Page title 'Checkout: Complete!', 'Thank you for your order!' and 'Your order has been dispatched...'. The cart icon shows no badge. Note: Qyrus logged one failed step (step 68, 'verify element Cart, empty': the cart button's accessible label did not read 'Cart, empty'). That is a label-text check, not the visible badge, and the screenshot shows the badge cleared.",
+      "evidence": "step-328-post_action_context-8d5b3826.png"
+    }
+  ]
+}

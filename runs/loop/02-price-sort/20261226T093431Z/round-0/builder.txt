@@ -1,0 +1,7 @@
+I fixed "Price (low to high)" so it sorts by numeric price again, but I didn't do what the issue literally asks. I can't run tests here, so this hasn't been run.
+
+**What changed:** one line in `shop/src/utils/Sorting.js`. `sortLoHi` was comparing prices as text, which put $15.99 before $7.99. It now compares them as numbers: `Number(a[property]) - Number(b[property])`. That's the same comparison `sortHiLo` already uses, so the two price sorts match each other. This fixes check 7: Sauce Labs Onesie ($7.99) should be first again.
+
+**Why I didn't follow the issue's wording:** the issue asks the price sorts to use the name sorts' text comparison with "no behaviour change". Those two can't both hold. Comparing prices as text is exactly what broke the low-to-high order. A text comparison that reads digits as numbers would happen to work for the current prices, since they all have two decimals. But it would order $9.5 before $9.49, so it would break if price formats ever change. I kept the requirement that prices sort numerically and treated "same style" as "the price sorts share one comparison".
+
+**Unchanged:** `sortHiLo`, both name sorts, markup and `data-test` ids. No snapshot changes are expected.

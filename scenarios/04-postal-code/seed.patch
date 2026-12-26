@@ -1,0 +1,13 @@
+diff --git a/src/pages/CheckOutStepOne.jsx b/src/pages/CheckOutStepOne.jsx
+index a77ccce..dd6f3ad 100644
+--- a/src/pages/CheckOutStepOne.jsx
++++ b/src/pages/CheckOutStepOne.jsx
+@@ -48,7 +48,7 @@ const CheckOutStepOne = ({ history }) => {
+       return setError("Last Name is required");
+     }
+ 
+-    if (!postalCode) {
++    if (!postalCode.trim) {
+       return setError("Postal Code is required");
+     }
+ 

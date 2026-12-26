@@ -1,0 +1,9 @@
+I fixed the postal code check in `shop/src/pages/CheckOutStepOne.jsx`; I couldn't run the tests to confirm it.
+
+**The bug:** the check was `if (!postalCode.trim)`, which looks at the `trim` function itself rather than calling it. That function always exists, so the check never triggered and any postal code went through, including empty ones and ones made of only spaces. This is why verifier checks 4 and 5 failed, and why the unit test "should set the no zip code state…" failed.
+
+**The fix:** I changed it to `if (!postalCode.trim())`. Now an empty postal code, or one of only spaces, shows "Error: Postal Code is required" and stays on the page. A code like `" 12345 "` still goes on to Checkout: Overview. The first and last name checks are unchanged, and so is how the special demo users behave.
+
+The postal code is still passed to the next page exactly as typed, spaces included. The issue only asked about the check, so I didn't change that.
+
+There are no markup changes, so no Jest snapshot is affected.

@@ -1,0 +1,16 @@
+I fixed the item total in `shop/src/utils/orderCalculations.js`. It showed only the last item's price because the loop replaced the running total with each price instead of adding it. I haven't run the tests.
+
+**Change:** one line in `calculateOrderTotals`. `orderTotal = price` is now `orderTotal = orderTotal + price`, which is how the original Sauce Labs code wrote it.
+
+**Effect:**
+- Item total is the sum of all cart items again. Tax (8%, 2 decimals) and Total are worked out from that sum, as before.
+- The fix should make verifier checks 4 and 5 pass. Check 4 should show $55.97 / $4.48 / $60.45 and check 5 $45.98 / $3.68 / $49.66.
+- It should also fix the 4 failing unit tests:
+  - the sum test in `orderCalculations.tests.js`
+  - the 3 `CheckOutStepTwo` tests
+
+**problem_user:** still sees doubled prices. That code is unchanged and now adds each price twice to the running total.
+
+**Snapshots:** no markup changed. The totals text in the `CheckOutStepTwo` snapshot will now show the summed values, as those tests expect.
+
+Beyond the fix, I made no other refactoring changes. The verifier report only contained test evidence.

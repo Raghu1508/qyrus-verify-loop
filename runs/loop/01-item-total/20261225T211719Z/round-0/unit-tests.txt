@@ -1,0 +1,8 @@
+FAIL src/utils/__tests__/orderCalculations.tests.js
+  ● calculateOrderTotals › should sum up the prices of the items in the cart
+  ● Console
+FAIL src/pages/__tests__/CheckOutStepTwo.tests.js
+  ● CheckOutStepTwo › should render correctly items
+  ● CheckOutStepTwo › should include the cart items and personal info in the order snapshot when finishing
+  ● CheckOutStepTwo › should give the incorrect order total when we are logged in as a problem user
+Tests:       4 failed, 96 passed, 100 total

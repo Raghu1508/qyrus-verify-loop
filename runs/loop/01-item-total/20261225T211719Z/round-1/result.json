@@ -1,0 +1,507 @@
+{
+ "_note": "Trimmed copy of the Qyrus result: account identifiers and storage paths left out.",
+ "run": {
+  "run_id": "9b64cea3171d4017a77a244f055c09e8",
+  "run_name": "Swag 01-item-total round 1",
+  "status": "waiting_user_input",
+  "created_at": "2026-12-25T22:23:51",
+  "started_at": "2026-12-25T22:23:56",
+  "completed_at": null,
+  "objective_text": "Verify the Checkout: Overview price totals in the Swag Labs demo store at https://raghu1508.github.io/swag-shop-qyrus/ after a refactor of the item-total loop. The item total, tax and total must be unchanged. Log in on the start page with username standard_user and password secret_sauce. Do not use any other user, and do not repeat the password in your report or step descriptions. Whenever the checkout information form appears, enter First Name 'Test', Last Name 'User' and Zip/Postal Code '12345', then click Continue. The only order you may complete is the one in check 8. To leave Checkout: Overview at any other time, click Cancel. Amounts must match the expected text exactly: '$39.98' is correct, while '$39.980000000000004' or '$39.9' is a FAIL. Take a screenshot at each check, showing the values being checked. For each numbered check, report PASS or FAIL and quote the exact text you saw.\n\n1. After login, the page titled 'Products' lists 6 products. If the cart icon shows a count badge, open the cart and click Remove on every item until no badge is shown. Expected: 6 products listed and no cart badge.\n2. Empty cart: click the cart icon, then Checkout, fill the form and click Continue. On 'Checkout: Overview', expected: 'Item total: $0', 'Tax: $0.00', 'Total: $0.00'. Click Cancel.\n3. One item: on Products, click 'Add to cart' for 'Sauce Labs Backpack'. Expected badge: 1. Go to cart > Checkout > form > Continue. Expected on Overview: Sauce Labs Backpack listed at $29.99, 'Item total: $29.99', 'Tax: $2.40', 'Total: $32.39'. Click Cancel.\n4. Two items: add 'Sauce Labs Bike Light'. Expected badge: 2. Go to cart > Checkout > form > Continue. Expected on Overview: Sauce Labs Backpack $29.99 and Sauce Labs Bike Light $9.99 both listed, 'Item total: $39.98', 'Tax: $3.20', 'Total: $43.18'. Click Cancel.\n5. Removing an item: open the cart and click Remove on 'Sauce Labs Bike Light'. Expected badge: 1 and only Sauce Labs Backpack in the cart. Click Checkout > form > Continue. Expected on Overview: 'Item total: $29.99', 'Tax: $2.40', 'Total: $32.39'. Click Cancel.\n6. All six items: on Products, add the other five products: Sauce Labs Bike Light ($9.99), Sauce Labs Bolt T-Shirt ($15.99), Sauce Labs Fleece Jacket ($49.99), Sauce Labs Onesie ($7.99) and Test.allTheThings() T-Shirt (Red) ($15.99). Expected badge: 6.\n7. Go to cart > Checkout > form > Continue. Expected on Overview: all 6 products listed, each with its price, 'Item total: $129.94', 'Tax: $10.40', 'Total: $140.34'.\n8. Click Finish. Expected: the order-complete page appears ('Checkout: Complete!' with a thank-you message) and the cart icon shows no count badge.\n\nEnd with a summary table listing check number, PASS/FAIL and the observed value.",
+  "error_text": null,
+  "viewport": {
+   "viewport_width": 1919,
+   "viewport_height": 992
+  },
+  "summary": {
+   "summary": "Objective complete: all eight checks passed. Screenshots were captured for the checks.\n\n| Check | Result | Observed value |\n|---|---|---|\n| 1 | PASS | Products page listed 6 products; cart had no count badge. |\n| 2 | PASS | `Item total: $0`; `Tax: $0.00`; `Total: $0.00`. |\n| 3 | PASS | Sauce Labs Backpack: `$29.99`; `Item total: $29.99`; `Tax: $2.40`; `Total: $32.39`. |\n| 4 | PASS | Sauce Labs Backpack `$29.99` and Sauce Labs Bike Light `$9.99`; `Item total: $39.98`; `Tax: $3.20`; `Total: $43.18`. |\n| 5 | PASS | Only Sauce Labs Backpack remained; `Item total: $29.99`; `Tax: $2.40`; `Total: $32.39`. |\n| 6 | PASS | Cart badge showed `6` after adding all six products. |\n| 7 | PASS | All six products were listed; `Item total: $129.94`; `Tax: $10.40`; `Total: $140.34`. |\n| 8 | PASS | `Checkout: Complete!`; `Thank you for your order!`; cart showed no count badge. |",
+   "run_summary": {}
+  },
+  "issues": [],
+  "steps": [
+   {
+    "sequence_no": 7,
+    "tool_name": "df_create_milestones",
+    "status": "completed",
+    "step_label": "Inspect (df_create_milestones)"
+   },
+   {
+    "sequence_no": 12,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:Username input val:standard_user"
+   },
+   {
+    "sequence_no": 16,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:Password input val:[hidden]"
+   },
+   {
+    "sequence_no": 18,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Login"
+   },
+   {
+    "sequence_no": 23,
+    "tool_name": "df_verify_visual",
+    "status": "completed",
+    "step_label": "Verify six products and empty cart",
+    "claim": "The Products page is shown with six product cards, and the cart icon has no count badge (Cart, empty).",
+    "passed": true,
+    "observed": "The Products page is shown with six product cards. The cart icon has no count badge, indicating an empty cart."
+   },
+   {
+    "sequence_no": 28,
+    "tool_name": "df_complete_milestone",
+    "status": "completed",
+    "step_label": "Complete test setup milestone"
+   },
+   {
+    "sequence_no": 36,
+    "tool_name": "df_complete_milestone",
+    "status": "completed",
+    "step_label": "Complete check one milestone"
+   },
+   {
+    "sequence_no": 40,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Cart, empty"
+   },
+   {
+    "sequence_no": 45,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Checkout"
+   },
+   {
+    "sequence_no": 52,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:First Name input val:Test"
+   },
+   {
+    "sequence_no": 56,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:Last Name input val:User"
+   },
+   {
+    "sequence_no": 60,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:Zip/Postal Code input val:12345"
+   },
+   {
+    "sequence_no": 62,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Continue"
+   },
+   {
+    "sequence_no": 68,
+    "tool_name": "df_verify_visual",
+    "status": "completed",
+    "step_label": "Verify empty cart total texts",
+    "claim": "Checkout: Overview visibly shows exactly 'Item total: $0', 'Tax: $0.00', and 'Total: $0.00'.",
+    "passed": true,
+    "observed": "The current screen is Checkout: Overview. It visibly shows \u201cItem total: $0\u201d, \u201cTax: $0.00\u201d, and \u201cTotal: $0.00\u201d."
+   },
+   {
+    "sequence_no": 75,
+    "tool_name": "df_complete_milestone",
+    "status": "completed",
+    "step_label": "Complete check two milestone"
+   },
+   {
+    "sequence_no": 79,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Cancel"
+   },
+   {
+    "sequence_no": 84,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Add to cart Backpack"
+   },
+   {
+    "sequence_no": 89,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Cart, 1 items"
+   },
+   {
+    "sequence_no": 94,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Checkout"
+   },
+   {
+    "sequence_no": 101,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:First Name input val:Test"
+   },
+   {
+    "sequence_no": 105,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:Last Name input val:User"
+   },
+   {
+    "sequence_no": 109,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:Zip/Postal Code input val:12345"
+   },
+   {
+    "sequence_no": 111,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Continue"
+   },
+   {
+    "sequence_no": 117,
+    "tool_name": "df_verify_visual",
+    "status": "completed",
+    "step_label": "Verify backpack item and totals",
+    "claim": "On Checkout: Overview, Sauce Labs Backpack is listed at $29.99; the exact totals are 'Item total: $29.99', 'Tax: $2.40', and 'Total: $32.39'; the cart badge is 1.",
+    "passed": true,
+    "observed": "The current screen is Checkout: Overview. Sauce Labs Backpack is listed at $29.99; the totals shown are Item total: $29.99, Tax: $2.40, and Total: $32.39; the cart badge shows 1."
+   },
+   {
+    "sequence_no": 124,
+    "tool_name": "df_complete_milestone",
+    "status": "completed",
+    "step_label": "Complete check three milestone"
+   },
+   {
+    "sequence_no": 128,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Cancel"
+   },
+   {
+    "sequence_no": 133,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Add to cart for Sauce Labs Bike Light"
+   },
+   {
+    "sequence_no": 138,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Cart, 2 items"
+   },
+   {
+    "sequence_no": 143,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Checkout"
+   },
+   {
+    "sequence_no": 150,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:First Name input val:Test"
+   },
+   {
+    "sequence_no": 154,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:Last Name input val:User"
+   },
+   {
+    "sequence_no": 158,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:Zip/Postal Code input val:12345"
+   },
+   {
+    "sequence_no": 160,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Continue"
+   },
+   {
+    "sequence_no": 166,
+    "tool_name": "df_verify_visual",
+    "status": "completed",
+    "step_label": "Verify two item exact totals",
+    "claim": "On Checkout: Overview, Sauce Labs Backpack is listed at $29.99 and Sauce Labs Bike Light at $9.99; exact totals are 'Item total: $39.98', 'Tax: $3.20', and 'Total: $43.18'; cart badge is 2.",
+    "passed": true,
+    "observed": "The Checkout: Overview screen is shown. Sauce Labs Backpack is listed at $29.99 and Sauce Labs Bike Light at $9.99. The totals read \u201cItem total: $39.98\u201d, \u201cTax: $3.20\u201d, and \u201cTotal: $43.18\u201d. The cart badge shows 2."
+   },
+   {
+    "sequence_no": 173,
+    "tool_name": "df_complete_milestone",
+    "status": "completed",
+    "step_label": "Complete check four milestone"
+   },
+   {
+    "sequence_no": 177,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Cancel"
+   },
+   {
+    "sequence_no": 182,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Cart, 2 items"
+   },
+   {
+    "sequence_no": 187,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Remove Bike Light"
+   },
+   {
+    "sequence_no": 193,
+    "tool_name": "df_verify_visual",
+    "status": "completed",
+    "step_label": "Verify removed item from cart",
+    "claim": "Your Cart shows only Sauce Labs Backpack at $29.99, and the cart badge shows 1.",
+    "passed": true,
+    "observed": "The Your Cart screen shows only Sauce Labs Backpack, priced at $29.99, and the cart badge shows 1."
+   },
+   {
+    "sequence_no": 200,
+    "tool_name": "df_complete_milestone",
+    "status": "completed",
+    "step_label": "Complete check five cart removal"
+   },
+   {
+    "sequence_no": 204,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Checkout"
+   },
+   {
+    "sequence_no": 211,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:First Name input val:Test"
+   },
+   {
+    "sequence_no": 215,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:Last Name input val:User"
+   },
+   {
+    "sequence_no": 219,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:Zip/Postal Code input val:12345"
+   },
+   {
+    "sequence_no": 221,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Continue"
+   },
+   {
+    "sequence_no": 227,
+    "tool_name": "df_verify_visual",
+    "status": "completed",
+    "step_label": "wait for ele:Checkout Overview totals",
+    "claim": "On Checkout: Overview, Sauce Labs Backpack is listed at $29.99 and the exact totals read 'Item total: $29.99', 'Tax: $2.40', and 'Total: $32.39'.",
+    "passed": true,
+    "observed": "The current screen is Checkout: Overview. Sauce Labs Backpack is listed at $29.99, and the displayed totals are \u201cItem total: $29.99\u201d, \u201cTax: $2.40\u201d, and \u201cTotal: $32.39\u201d."
+   },
+   {
+    "sequence_no": 233,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Cancel"
+   },
+   {
+    "sequence_no": 240,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Add to cart Bike Light"
+   },
+   {
+    "sequence_no": 244,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Add to cart Bolt T-Shirt"
+   },
+   {
+    "sequence_no": 248,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Add to cart Fleece Jacket"
+   },
+   {
+    "sequence_no": 252,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Add to cart Onesie"
+   },
+   {
+    "sequence_no": 254,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Add to cart Red T-Shirt"
+   },
+   {
+    "sequence_no": 259,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Cart, 6 items"
+   },
+   {
+    "sequence_no": 264,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Checkout"
+   },
+   {
+    "sequence_no": 271,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:First Name input val:Test"
+   },
+   {
+    "sequence_no": 275,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:Last Name input val:User"
+   },
+   {
+    "sequence_no": 279,
+    "tool_name": "set",
+    "status": "completed",
+    "step_label": "Set ele:Zip/Postal Code input val:12345"
+   },
+   {
+    "sequence_no": 281,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Continue"
+   },
+   {
+    "sequence_no": 287,
+    "tool_name": "scroll",
+    "status": "completed",
+    "step_label": "scroll dir:down to ele:Checkout Overview items"
+   },
+   {
+    "sequence_no": 293,
+    "tool_name": "get_current_screenshot",
+    "status": "completed",
+    "step_label": "wait for screen:update"
+   },
+   {
+    "sequence_no": 298,
+    "tool_name": "df_verify_visual",
+    "status": "completed",
+    "step_label": "wait for screen:update",
+    "claim": "On Checkout: Overview, all six products are listed with prices Backpack $29.99, Bike Light $9.99, Bolt T-Shirt $15.99, Fleece Jacket $49.99, Onesie $7.99, and Test.allTheThings() T-Shirt (Red) $15.99; the totals read exactly 'Item total: $129.94', 'Tax: $10.40', and 'Total: $140.34'.",
+    "passed": false,
+    "observed": "The current screen shows the Checkout: Overview content. Visible products and prices are Fleece Jacket $49.99, Onesie $7.99, and Test.allTheThings() T-Shirt (Red) $15.99. The totals read 'Item total: $129.94', 'Tax: $10.40', and 'Total: $140.34'."
+   },
+   {
+    "sequence_no": 304,
+    "tool_name": "scroll",
+    "status": "completed",
+    "step_label": "scroll dir:up to ele:Checkout Overview items"
+   },
+   {
+    "sequence_no": 310,
+    "tool_name": "df_verify_visual",
+    "status": "completed",
+    "step_label": "wait for screen:update",
+    "claim": "The current Checkout: Overview shows Sauce Labs Backpack at $29.99, Sauce Labs Bike Light at $9.99, Sauce Labs Bolt T-Shirt at $15.99, and Sauce Labs Fleece Jacket at $49.99.",
+    "passed": true,
+    "observed": "The current screen is Checkout: Overview. It shows Sauce Labs Backpack at $29.99, Sauce Labs Bike Light at $9.99, Sauce Labs Bolt T-Shirt at $15.99, and Sauce Labs Fleece Jacket at $49.99."
+   },
+   {
+    "sequence_no": 316,
+    "tool_name": "scroll",
+    "status": "completed",
+    "step_label": "scroll dir:down to ele:Checkout Overview totals"
+   },
+   {
+    "sequence_no": 322,
+    "tool_name": "df_verify_visual",
+    "status": "completed",
+    "step_label": "wait for screen:update",
+    "claim": "The current Checkout: Overview shows Sauce Labs Fleece Jacket $49.99, Sauce Labs Onesie $7.99, Test.allTheThings() T-Shirt (Red) $15.99, and exact totals 'Item total: $129.94', 'Tax: $10.40', and 'Total: $140.34'.",
+    "passed": true,
+    "observed": "The current screen shows the Checkout: Overview content, including Sauce Labs Fleece Jacket at $49.99, Sauce Labs Onesie at $7.99, Test.allTheThings() T-Shirt (Red) at $15.99, and the totals Item total: $129.94, Tax: $10.40, and Total: $140.34."
+   },
+   {
+    "sequence_no": 328,
+    "tool_name": "click",
+    "status": "completed",
+    "step_label": "click on ele:Finish"
+   },
+   {
+    "sequence_no": 335,
+    "tool_name": "df_verify_element",
+    "status": "completed",
+    "step_label": "verify ele:Checkout: Complete! val:visible",
+    "claim": "text \"Checkout: Complete!\" is visible",
+    "passed": true,
+    "observed": "visible"
+   },
+   {
+    "sequence_no": 340,
+    "tool_name": "df_verify_element",
+    "status": "failed",
+    "step_label": "verify ele:Cart, empty val:Cart, empty",
+    "claim": "button \"Cart, empty\" value reads \"Cart, empty\"",
+    "passed": false,
+    "observed": ""
+   },
+   {
+    "sequence_no": 342,
+    "tool_name": "df_verify_element",
+    "status": "completed",
+    "step_label": "verify ele:Thank you for your order! val:visible",
+    "claim": "text \"Thank you for your order!\" is visible",
+    "passed": true,
+    "observed": "visible"
+   },
+   {
+    "sequence_no": 347,
+    "tool_name": "df_verify_visual",
+    "status": "completed",
+    "step_label": "wait for screen:update",
+    "claim": "The current completion page shows 'Checkout: Complete!', 'Thank you for your order!', and a cart icon with no count badge.",
+    "passed": true,
+    "observed": "The current screen is the Checkout: Complete! page. It shows \u201cThank you for your order!\u201d and a cart icon with no count badge."
+   },
+   {
+    "sequence_no": 353,
+    "tool_name": "df_complete_milestone",
+    "status": "completed",
+    "step_label": "wait for screen:update"
+   },
+   {
+    "sequence_no": 360,
+    "tool_name": "df_complete_milestone",
+    "status": "completed",
+    "step_label": "wait for screen:update"
+   },
+   {
+    "sequence_no": 367,
+    "tool_name": "df_complete_milestone",
+    "status": "completed",
+    "step_label": "wait for screen:update"
+   },
+   {
+    "sequence_no": 374,
+    "tool_name": "df_complete_milestone",
+    "status": "completed",
+    "step_label": "wait for screen:update"
+   }
+  ]
+ }
+}

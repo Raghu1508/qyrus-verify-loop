@@ -1,0 +1,4 @@
+  ● Console
+FAIL src/pages/__tests__/Cart.tests.js
+  ● Cart › should render correctly items
+Tests:       1 failed, 101 passed, 102 total

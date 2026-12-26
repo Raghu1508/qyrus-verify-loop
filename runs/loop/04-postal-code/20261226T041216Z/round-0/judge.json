@@ -1,0 +1,54 @@
+{
+  "verdict": "fail",
+  "checks": [
+    {
+      "check": "1. After adding Sauce Labs Backpack and Sauce Labs Bike Light: cart badge shows 2, the cart lists Backpack $29.99 and Bike Light $9.99 (qty 1 each), and Checkout opens \"Checkout: Your Information\"",
+      "result": "pass",
+      "expected": "Badge 2; cart has Backpack $29.99 qty 1 and Bike Light $9.99 qty 1; title \"Checkout: Your Information\"",
+      "observed": "Products page badge shows 2 and both items show Remove (step-028). Your Cart lists Sauce Labs Backpack qty 1 $29.99 and Sauce Labs Bike Light qty 1 $9.99 (step-038). After Checkout the title reads \"Checkout: Your Information\" (step-044).",
+      "evidence": "step-028-post_action_context-2a9c1462.png, step-038-post_action_context-c487456a.png, step-044-post_action_context-86376046.png"
+    },
+    {
+      "check": "2. All fields empty + Continue: shows \"Error: First Name is required\" and stays on \"Checkout: Your Information\"",
+      "result": "pass",
+      "expected": "\"Error: First Name is required\"; title unchanged",
+      "observed": "All three fields are empty and marked red. The banner reads \"Error: First Name is required\" and the title is still \"Checkout: Your Information\".",
+      "evidence": "step-110-post_action_context-44036b72.png"
+    },
+    {
+      "check": "3. First Name \"Test\", Last Name and postal code empty + Continue: shows \"Error: Last Name is required\" and stays on the page",
+      "result": "pass",
+      "expected": "\"Error: Last Name is required\"; stays on Your Information",
+      "observed": "First Name is \"Test\" and the other two fields are empty. The banner reads \"Error: Last Name is required\" and the title is still \"Checkout: Your Information\".",
+      "evidence": "step-137-post_action_context-cf9eb54e.png"
+    },
+    {
+      "check": "4. First \"Test\", Last \"User\", postal code empty + Continue: shows \"Error: Postal Code is required\" and stays on \"Checkout: Your Information\" (does not go to Overview)",
+      "result": "fail",
+      "expected": "\"Error: Postal Code is required\"; stays on \"Checkout: Your Information\"",
+      "observed": "Before Continue, the fields are Test / User and the postal field shows only its placeholder, so it is empty (step-157). After Continue the title reads \"Checkout: Overview\" with both items and Total $43.18. No postal error appeared. Empty postal code is accepted.",
+      "evidence": "step-157-post_action_context-bd5aa46c.png, step-159-post_action_context-fac611fd.png"
+    },
+    {
+      "check": "5. First \"Test\", Last \"User\", postal code of three spaces only + Continue: shows \"Error: Postal Code is required\" and stays on \"Checkout: Your Information\"",
+      "result": "fail",
+      "expected": "\"Error: Postal Code is required\"; stays on \"Checkout: Your Information\"",
+      "observed": "Before Continue, the postal field shows no placeholder and the cursor sits a few pixels in from the left edge, which fits whitespace-only input (step-210, step-212 pre-action). Qyrus says the value it recorded was empty, and a screenshot cannot prove there were exactly 3 spaces. After Continue the title reads \"Checkout: Overview\" with no error. Whether the field held spaces or nothing, the error did not appear and the page moved on.",
+      "evidence": "step-210-post_action_context-157d2aeb.png, step-212-pre_action_raw-36435206.png, step-212-post_action_context-4564ed95.png"
+    },
+    {
+      "check": "6. First \"Test\", Last \"User\", postal code \" 12345 \" + Continue: goes to \"Checkout: Overview\" listing Backpack $29.99 and Bike Light $9.99, with Item total: $39.98, Tax: $3.20, Total: $43.18",
+      "result": "pass",
+      "expected": "\"Checkout: Overview\"; Backpack $29.99, Bike Light $9.99; Item total: $39.98, Tax: $3.20, Total: $43.18",
+      "observed": "The postal field shows \" 12345 \" with a leading space before the digits and a trailing space before the cursor (step-249). The Overview title shows Backpack qty 1 $29.99, Bike Light qty 1 $9.99, Item total: $39.98, Tax: $3.20 and Total: $43.18 (step-251).",
+      "evidence": "step-249-post_action_context-3faeeb55.png, step-251-post_action_context-8a0a9410.png"
+    },
+    {
+      "check": "7. Finish: shows \"Thank you for your order!\" and the cart badge is gone",
+      "result": "pass",
+      "expected": "\"Thank you for your order!\"; no cart badge",
+      "observed": "The title reads \"Checkout: Complete!\" and the heading reads \"Thank you for your order!\". The cart icon has no badge.",
+      "evidence": "step-269-post_action_context-e4e19359.png"
+    }
+  ]
+}
