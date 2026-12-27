@@ -4,7 +4,7 @@ An entry for the QyrusAI Assure plugin developer challenge.
 
 One agent changes a web app. A second agent decides what that change puts at risk, has Qyrus test it in a cloud browser, and judges the result from the screenshots. A failed check goes back to the first agent as evidence, and the loop runs again. A person approves every Qyrus cloud run.
 
-- **Demo video:** TODO
+- **Demo video:** submitted with the entry form.
 - **App under test:** https://raghu1508.github.io/swag-shop-qyrus/ (a fork of Sauce Labs' open-source sample app)
 - **Full results:** [RESULTS.md](RESULTS.md)
 
@@ -106,18 +106,17 @@ Security and setup:
 
 1. **The setup skill tells the agent to skip checksum checks** when it downloads the `qyrion` binary. A release ships `SHA256SUMS.txt`; the skill should use it.
 2. **The `qyrion` macOS binary is not signed with an Apple Developer ID,** so the checksum is the only proof of origin.
-3. **A permission rule on `qyrus_tool_call` does not cover the plugin.** The same actions can be run through the `qyrion` CLI in Bash, and setting `QYRUS_MCP_TOOLS=all` or pinning tools exposes them as separate tools. A user who thinks "ask before any Qyrus action" is on has to write several rules to get it.
-4. **Installing the plugin at user scope loads it in every session, in every project.** The docs could point out project scope.
+3. **Installing the plugin at user scope loads it in every session, in every project.** The docs could point out project scope.
 
 Test runs:
 
-5. **A second click at a screen position already clicked is refused** ("the same action was already sent and its effect is not confirmed yet"). A product's Remove button sits where its Add to cart button was, so the most ordinary cart flow was blocked. Asking Qyrus to reload and retry worked once and failed once. The reliable workaround was to re-sort the product list so the buttons move.
-6. **Web sessions have no viewport or device option,** and the page could not resize the window either.
-7. **Every web run ended as `waiting_user_input` and later `timed_out`, never `completed`,** even when the report said "Objective complete". A script cannot tell a finished run from a stuck one by status.
-8. **No ordinary screenshot is taken after a dropdown change.** The proof exists only as a `visual_verify_input` artifact, which is easy to miss.
-9. **`sessions artifacts` returns 100 items per page** with a cursor; a note in the help example would save people the bug I hit.
-10. **One run placed two orders** when the objective allowed one.
-11. **The API key stopped working mid-session** with HTTP 403 `auth_failed` on every call, after about 18 runs in a day. The message does not say whether the key expired, was revoked or hit a limit.
+4. **A second click at a screen position already clicked is refused** ("the same action was already sent and its effect is not confirmed yet"). A product's Remove button sits where its Add to cart button was, so the most ordinary cart flow was blocked. Asking Qyrus to reload and retry worked once and failed once. The reliable workaround was to re-sort the product list so the buttons move.
+5. **Web sessions have no viewport or device option,** and the page could not resize the window either.
+6. **Every web run ended as `waiting_user_input` and later `timed_out`, never `completed`,** even when the report said "Objective complete". A script cannot tell a finished run from a stuck one by status.
+7. **No ordinary screenshot is taken after a dropdown change.** The proof exists only as a `visual_verify_input` artifact, which is easy to miss.
+8. **`sessions artifacts` returns 100 items per page** with a cursor; a note in the help example would save people the bug I hit.
+9. **One run placed two orders** when the objective allowed one.
+10. **The API key stopped working mid-session** with HTTP 403 `auth_failed` on every call, after about 18 runs in a day. The message does not say whether the key expired, was revoked or hit a limit.
 
 What worked well: the `--final-report` summaries were accurate about what was on screen, runs were fast (4 to 7 minutes for 7 to 14 checks), and the visual checks read exact prices and labels correctly every time.
 
